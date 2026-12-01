@@ -1,0 +1,1868 @@
+/* ==========================================================================
+   AXENTRA TECH - COMPLETE FESTIVE CHRISTMAS EXPERIENCE
+   Luxury Winter Wonderland Tech Aesthetics & Full-Site Holiday Harmony
+   ========================================================================== */
+
+:root {
+  --xmas-red: #dc2626;
+  --xmas-crimson: #e11d48;
+  --xmas-red-deep: #991b1b;
+  --xmas-emerald: #10b981;
+  --xmas-pine: #059669;
+  --xmas-pine-dark: #064e3b;
+  --xmas-gold: #fbbf24;
+  --xmas-gold-light: #fde047;
+  --xmas-frost: #e0f2fe;
+  --xmas-ice: #38bdf8;
+  --xmas-night: #04100d;
+}
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL FULL-WEBSITE CHRISTMAS THEME OVERRIDES
+   -------------------------------------------------------------------------- */
+body.christmas-active {
+  --clr-primary: #10b981 !important;
+  --clr-primary-dark: #047857 !important;
+  --clr-primary-light: #fde047 !important;
+  --clr-accent: #ef4444 !important;
+  --clr-bg: #04100d !important;
+  --clr-bg-2: #071b16 !important;
+  --clr-bg-3: #0b261f !important;
+  --clr-surface: rgba(8, 28, 22, 0.90) !important;
+  --clr-border: rgba(251, 191, 36, 0.24) !important;
+  --clr-border-glass: rgba(16, 185, 129, 0.30) !important;
+  --clr-border-highlight: rgba(253, 224, 71, 0.48) !important;
+  --clr-border-2: rgba(220, 38, 38, 0.55) !important;
+  --grad-primary: linear-gradient(135deg, #dc2626 0%, #e11d48 42%, #f59e0b 100%) !important;
+  --grad-hero: linear-gradient(135deg, rgba(6, 24, 19, 0.85) 0%, rgba(4, 14, 12, 0.94) 100%) !important;
+  --grad-card: linear-gradient(145deg, rgba(10, 32, 26, 0.94) 0%, rgba(5, 16, 14, 0.97) 100%) !important;
+  --grad-card-hover: linear-gradient(145deg, rgba(16, 46, 36, 0.96) 0%, rgba(18, 12, 18, 0.98) 100%) !important;
+  --grad-card-featured: linear-gradient(135deg, rgba(220, 38, 38, 0.22) 0%, rgba(8, 26, 21, 0.95) 100%) !important;
+  --shadow-glow: 0 0 35px rgba(251, 191, 36, 0.42) !important;
+  --shadow-glass: 0 16px 40px 0 rgba(0, 0, 0, 0.6), inset 0 1px 1px 0 rgba(253, 224, 71, 0.25), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.4) !important;
+  --shadow-glass-hover: 0 24px 60px 0 rgba(0, 0, 0, 0.7), 0 0 35px rgba(16, 185, 129, 0.35), inset 0 1px 1px 0 rgba(253, 224, 71, 0.45) !important;
+  background-color: #030c0a !important;
+}
+
+/* Atmospheric Winter Wonderland Background Across Every Scroll Depth */
+body.christmas-active::before {
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(220, 38, 38, 0.26), transparent 70%),
+    radial-gradient(ellipse 75% 50% at 90% 25%, rgba(16, 185, 129, 0.28), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 8% 58%, rgba(251, 191, 36, 0.20), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 88% 85%, rgba(220, 38, 38, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(5, 20, 16, 0.90) 0%, rgba(4, 14, 12, 0.95) 50%, rgba(3, 10, 9, 0.98) 100%),
+    url('../assets/modern_bg.jpg') !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. NAVBAR, LOGO & ULTRA-SLIM TOP CHRISTMAS ANNOUNCEMENT STRIP
+   -------------------------------------------------------------------------- */
+body.christmas-active #navbar {
+  padding-top: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+body.christmas-active #navbar.scrolled {
+  padding-top: 0 !important;
+  padding-bottom: 6px !important;
+}
+
+.xmas-announcement-bar {
+  background: linear-gradient(90deg, #06281e 0%, #991b1b 28%, #dc2626 50%, #991b1b 72%, #06281e 100%);
+  background-size: 200% auto;
+  animation: xmasGradientShift 9s ease infinite;
+  color: #ffffff;
+  padding: 0 12px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 28px !important;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: center;
+  position: relative;
+  z-index: 10001;
+  box-shadow: 0 2px 12px rgba(220, 38, 38, 0.35);
+  border-bottom: 1px solid rgba(253, 224, 71, 0.45);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+body:not(.christmas-active) .xmas-announcement-bar {
+  display: none !important;
+}
+
+.xmas-announcement-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  max-width: var(--container-max, 1200px);
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+}
+
+.xmas-announcement-badge {
+  background: rgba(4, 18, 14, 0.65);
+  border: 1px solid rgba(253, 224, 71, 0.85);
+  color: #fde047;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  flex-shrink: 0;
+  line-height: 1.35;
+}
+
+.xmas-announcement-text {
+  color: #f8fafc;
+  font-size: 0.74rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xmas-text-desktop {
+  display: inline;
+}
+
+.xmas-text-mobile {
+  display: none;
+}
+
+.xmas-btn-extra {
+  display: inline;
+}
+
+.xmas-announcement-btn {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #1c0b05 !important;
+  padding: 1px 9px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.67rem;
+  line-height: 1.35;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.xmas-announcement-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(253, 224, 71, 0.9);
+}
+
+.xmas-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  background: rgba(5, 22, 16, 0.85);
+  border: 1px solid rgba(253, 224, 71, 0.7);
+  border-radius: 30px;
+  color: #fef08a;
+  font-size: 0.65rem;
+  line-height: 1.35;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.xmas-theme-toggle:hover {
+  background: rgba(16, 62, 46, 0.95);
+  border-color: #fde047;
+  box-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
+  transform: scale(1.04);
+}
+
+@media (max-width: 991px) {
+  .xmas-announcement-badge {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .xmas-announcement-bar {
+    height: 26px !important;
+    min-height: 26px !important;
+    max-height: 26px !important;
+    line-height: 26px !important;
+    padding: 0 8px !important;
+  }
+  .xmas-announcement-inner {
+    justify-content: space-between !important;
+    gap: 6px !important;
+  }
+  .xmas-theme-toggle {
+    display: none !important;
+  }
+  .xmas-announcement-badge {
+    display: none !important;
+  }
+  .xmas-text-desktop {
+    display: none !important;
+  }
+  .xmas-text-mobile {
+    display: inline !important;
+  }
+  .xmas-btn-extra {
+    display: none !important;
+  }
+  .xmas-announcement-text {
+    font-size: 0.70rem !important;
+    max-width: calc(100vw - 105px) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .xmas-announcement-btn {
+    font-size: 0.65rem !important;
+    padding: 1px 7px !important;
+  }
+}
+
+.xmas-toggle-icon {
+  font-size: 0.95rem;
+  display: inline-block;
+  animation: xmasBellBob 2.6s ease-in-out infinite;
+}
+
+@keyframes xmasGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes xmasBellBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-10deg); }
+}
+
+/* Navbar Logo Spinning Ring & Accents */
+body.christmas-active .logo-circle::before {
+  background: conic-gradient(from 0deg, #dc2626, #fde047, #10b981, transparent 68%) !important;
+}
+
+body.christmas-active .logo-text em,
+body.christmas-active .footer-brand em {
+  background: linear-gradient(135deg, #fde047 0%, #fbbf24 50%, #ef4444 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.christmas-active .nav-link.active,
+body.christmas-active .nav-link:hover {
+  color: #fde047 !important;
+}
+
+body.christmas-active .nav-link.active::after,
+body.christmas-active .nav-link:hover::after {
+  background: linear-gradient(90deg, #dc2626, #fde047, #10b981) !important;
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.75) !important;
+}
+
+/* Santa Hat on Navbar Logo */
+.nav-logo {
+  position: relative;
+}
+
+.xmas-santa-hat-logo {
+  position: absolute;
+  top: -13px;
+  left: 14px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 10;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+  animation: xmasHatTilt 3.2s ease-in-out infinite;
+}
+
+body:not(.christmas-active) .xmas-santa-hat-logo {
+  display: none !important;
+}
+
+@keyframes xmasHatTilt {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(5deg) scale(1.06); }
+}
+
+/* --------------------------------------------------------------------------
+   CHRISTMAS CORNER GARLANDS, GIFTS & GENTLE SNOWFALL OVERLAY
+   -------------------------------------------------------------------------- */
+.xmas-garland-corner {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  z-index: 998;
+  width: 175px;
+  height: 175px;
+  opacity: 0.94;
+  filter: drop-shadow(0 2px 8px rgba(251, 191, 36, 0.32));
+  transition: opacity 0.4s ease;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+body:not(.christmas-active) .xmas-garland-corner {
+  display: none !important;
+}
+
+.xmas-garland-left {
+  left: 0;
+  animation: xmasGarlandSwayL 7s ease-in-out infinite alternate;
+}
+
+.xmas-garland-right {
+  right: 0;
+  animation: xmasGarlandSwayR 7s ease-in-out infinite alternate;
+}
+
+@keyframes xmasGarlandSwayL {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(3px) rotate(1.4deg); }
+}
+
+@keyframes xmasGarlandSwayR {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(3px) rotate(-1.4deg); }
+}
+
+/* Bottom Left Corner Mini Tree & Gift Boxes */
+.xmas-corner-gifts {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: 210px;
+  height: auto;
+  pointer-events: none;
+  z-index: 991;
+  filter: drop-shadow(0 -4px 14px rgba(251, 191, 36, 0.38));
+  animation: xmasGiftPulse 4.5s ease-in-out infinite alternate;
+  user-select: none;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+body:not(.christmas-active) .xmas-corner-gifts {
+  display: none !important;
+}
+
+@keyframes xmasGiftPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(0, -2px, 0) scale(1.02);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 991px) {
+  .xmas-garland-corner {
+    width: 95px;
+    height: 95px;
+  }
+  .xmas-corner-gifts {
+    width: 135px;
+  }
+}
+
+@media (max-width: 768px) {
+  .xmas-garland-corner {
+    width: 62px !important;
+    height: 62px !important;
+    opacity: 0.85 !important;
+  }
+  .xmas-corner-gifts {
+    bottom: 66px !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 82px !important;
+    opacity: 0.88 !important;
+    z-index: 991 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .xmas-garland-corner {
+    width: 48px !important;
+    height: 48px !important;
+    opacity: 0.78 !important;
+  }
+  .xmas-corner-gifts {
+    bottom: 66px !important;
+    left: -4px !important;
+    width: 68px !important;
+    opacity: 0.78 !important;
+  }
+}
+
+/* Sky Ambiance: Gliding Santa Sleigh + Crystalline Snowflakes */
+.xmas-sky-wall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 96;
+  overflow: hidden;
+  contain: layout paint;
+  transform: translateZ(0);
+}
+
+body:not(.christmas-active) .xmas-sky-wall {
+  display: none !important;
+}
+
+.xmas-fly-item {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  contain: layout paint;
+}
+
+.xmas-fly-sleigh {
+  top: 9%;
+  left: -260px;
+  width: 165px;
+  animation: xmasSleighGlide 32s linear infinite;
+  animation-delay: 3s;
+  filter: drop-shadow(0 2px 10px rgba(253, 224, 71, 0.55));
+}
+
+.xmas-drift-flake-1 {
+  top: 18%;
+  right: -90px;
+  width: 58px;
+  animation: xmasFlakeDriftLeft 26s ease-in-out infinite;
+  animation-delay: 1s;
+  filter: drop-shadow(0 2px 8px rgba(224, 242, 254, 0.55));
+}
+
+.xmas-drift-flake-2 {
+  top: 52%;
+  left: -80px;
+  width: 46px;
+  animation: xmasFlakeDriftRight 30s ease-in-out infinite;
+  animation-delay: 7s;
+  filter: drop-shadow(0 2px 8px rgba(253, 224, 71, 0.45));
+}
+
+@keyframes xmasSleighGlide {
+  0% { transform: translate3d(0vw, 0px, 0) scale(0.88) rotate(-3deg); opacity: 0; }
+  4% { opacity: 0.95; }
+  35% { transform: translate3d(40vw, -18px, 0) scale(1.0) rotate(2deg); }
+  70% { transform: translate3d(78vw, 12px, 0) scale(0.96) rotate(-2deg); }
+  95% { opacity: 0.95; }
+  100% { transform: translate3d(122vw, -10px, 0) scale(0.88) rotate(0deg); opacity: 0; }
+}
+
+@keyframes xmasFlakeDriftLeft {
+  0% { transform: translate3d(0vw, 0px, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.72; }
+  50% { transform: translate3d(-55vw, 35px, 0) rotate(180deg); }
+  92% { opacity: 0.72; }
+  100% { transform: translate3d(-115vw, -10px, 0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes xmasFlakeDriftRight {
+  0% { transform: translate3d(0vw, 0px, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.65; }
+  50% { transform: translate3d(55vw, -30px, 0) rotate(-180deg); }
+  92% { opacity: 0.65; }
+  100% { transform: translate3d(115vw, 18px, 0) rotate(-360deg); opacity: 0; }
+}
+
+/* Lightweight GPU-Only Gentle Snowfall Layer */
+.xmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+body:not(.christmas-active) .xmas-snow-layer {
+  display: none !important;
+}
+
+.xmas-snowflake-dot {
+  position: absolute;
+  top: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 30%, rgba(224, 242, 254, 0.35) 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: xmasSnowFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes xmasSnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--op, 0.75);
+  }
+  50% {
+    transform: translate3d(var(--drift, 24px), 52vh, 0);
+  }
+  90% {
+    opacity: var(--op, 0.75);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 24px) * -0.6), 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .xmas-fly-sleigh { width: 105px !important; top: 11% !important; }
+  .xmas-drift-flake-1 { width: 42px !important; }
+  .xmas-drift-flake-2 { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow-layer,
+  .xmas-sky-wall {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. MARQUEE STRIP (Festive Christmas Styling)
+   -------------------------------------------------------------------------- */
+body.christmas-active .marquee-strip {
+  background: linear-gradient(90deg, #06281e 0%, #991b1b 32%, #dc2626 50%, #991b1b 68%, #06281e 100%) !important;
+  background-size: 200% auto;
+  animation: xmasGradientShift 11s ease infinite;
+  border-top: 1px solid rgba(253, 224, 71, 0.45) !important;
+  border-bottom: 1px solid rgba(253, 224, 71, 0.45) !important;
+  box-shadow: 0 4px 22px rgba(220, 38, 38, 0.25) !important;
+}
+
+body.christmas-active .marquee-track span {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+}
+
+body.christmas-active .marquee-track i {
+  color: #fde047 !important;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.8) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. STATS BAR
+   -------------------------------------------------------------------------- */
+body.christmas-active .stats-bar {
+  background: rgba(6, 22, 18, 0.88) !important;
+  border-top: 1px solid rgba(251, 191, 36, 0.28) !important;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.28) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+body.christmas-active .stat-number,
+body.christmas-active .stat-plus {
+  background: linear-gradient(135deg, #ffffff 10%, #fde047 45%, #10b981 95%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.45)) !important;
+}
+
+body.christmas-active .stat-label {
+  color: #cbd5e1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. SECTION LABELS & GRADIENT HEADINGS ACROSS ALL SECTIONS
+   -------------------------------------------------------------------------- */
+body.christmas-active .section-label {
+  color: #fde047 !important;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.22) 0%, rgba(16, 185, 129, 0.22) 100%) !important;
+  border: 1px solid rgba(253, 224, 71, 0.55) !important;
+  box-shadow: 0 0 18px rgba(220, 38, 38, 0.25) !important;
+}
+
+body.christmas-active .section-header .gradient-text,
+body.christmas-active .section-title .gradient-text,
+body.christmas-active h2.gradient-text,
+body.christmas-active .about-text .gradient-text,
+body.christmas-active .gradient-text-light {
+  background: linear-gradient(135deg, #ffffff 12%, #fde047 45%, #fbbf24 72%, #ef4444 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Hero Slides: Luminous High-Contrast Titles */
+body.christmas-active .hero-slide.slide-christmas .hero-accent-christmas,
+body.christmas-active .hero-slide.slide-christmas .gradient-text {
+  color: #fde047 !important;
+  -webkit-text-fill-color: #fde047 !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.98),
+    0 4px 18px rgba(0, 0, 0, 0.95),
+    0 0 26px rgba(251, 191, 36, 0.95),
+    0 0 52px rgba(220, 38, 38, 0.72) !important;
+  filter: none !important;
+}
+
+body.christmas-active .hero-slide.slide-saas .hero-accent-saas,
+body.christmas-active .hero-slide.slide-saas .gradient-text {
+  color: #38bdf8 !important;
+  -webkit-text-fill-color: #38bdf8 !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.98), 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 25px rgba(56, 189, 248, 0.92), 0 0 50px rgba(0, 229, 255, 0.78) !important;
+  filter: none !important;
+}
+
+body.christmas-active .hero-slide.slide-web .hero-accent-web,
+body.christmas-active .hero-slide.slide-web .gradient-text {
+  color: #34d399 !important;
+  -webkit-text-fill-color: #34d399 !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.98), 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 25px rgba(52, 211, 153, 0.92), 0 0 50px rgba(16, 185, 129, 0.78) !important;
+  filter: none !important;
+}
+
+body.christmas-active .hero-slide.slide-health .hero-accent-health,
+body.christmas-active .hero-slide.slide-health .gradient-text {
+  color: #00f5d4 !important;
+  -webkit-text-fill-color: #00f5d4 !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.98), 0 4px 22px rgba(0, 0, 0, 0.98), 0 0 28px rgba(0, 245, 212, 0.95), 0 0 55px rgba(0, 245, 212, 0.80) !important;
+  filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. ALL CARDS ON THE ENTIRE WEBSITE (Default + Hover Holiday Harmony)
+   -------------------------------------------------------------------------- */
+body.christmas-active .service-card,
+body.christmas-active .about-img-card,
+body.christmas-active .why-card,
+body.christmas-active .industry-card,
+body.christmas-active .template-card,
+body.christmas-active .portfolio-card,
+body.christmas-active .team-card,
+body.christmas-active .testimonial-card,
+body.christmas-active .contact-card,
+body.christmas-active .contact-info,
+body.christmas-active .contact-form,
+body.christmas-active .tech-item,
+body.christmas-active .process-step .step-content {
+  background: linear-gradient(145deg, rgba(9, 30, 24, 0.94) 0%, rgba(5, 15, 13, 0.97) 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.32) !important;
+  border-top: 1px solid rgba(253, 224, 71, 0.55) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.christmas-active .service-card:hover,
+body.christmas-active .why-card:hover,
+body.christmas-active .industry-card:hover,
+body.christmas-active .template-card:hover,
+body.christmas-active .portfolio-card:hover,
+body.christmas-active .team-card:hover,
+body.christmas-active .testimonial-card:hover,
+body.christmas-active .process-step:hover .step-content {
+  border-color: rgba(253, 224, 71, 0.85) !important;
+  border-top-color: #ef4444 !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 32px rgba(251, 191, 36, 0.35) !important;
+  transform: translateY(-5px) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. ALL ICONS & ICON HOLDERS ACROSS THE WHOLE WEBSITE
+   -------------------------------------------------------------------------- */
+body.christmas-active .service-icon,
+body.christmas-active .value-icon,
+body.christmas-active .step-icon,
+body.christmas-active .why-icon,
+body.christmas-active .industry-icon,
+body.christmas-active .contact-icon,
+body.christmas-active .about-icon-badge {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.22) 0%, rgba(16, 185, 129, 0.26) 100%) !important;
+  border: 1px solid rgba(253, 224, 71, 0.55) !important;
+  color: #fde047 !important;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.28) !important;
+}
+
+body.christmas-active .service-card:hover .service-icon,
+body.christmas-active .why-card:hover .why-icon,
+body.christmas-active .industry-card:hover .industry-icon,
+body.christmas-active .value-item:hover .value-icon {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 24px rgba(220, 38, 38, 0.7) !important;
+  transform: scale(1.1) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. ALL BUTTONS ACROSS THE ENTIRE WEBSITE
+   -------------------------------------------------------------------------- */
+body.christmas-active .btn-primary,
+body.christmas-active .btn-cinematic-primary,
+body.christmas-active .nav-cta,
+body.christmas-active .btn-full {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 48%, #f59e0b 100%) !important;
+  border: 1px solid rgba(253, 224, 71, 0.55) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 24px rgba(220, 38, 38, 0.42) !important;
+}
+
+body.christmas-active .btn-primary:hover,
+body.christmas-active .btn-cinematic-primary:hover,
+body.christmas-active .nav-cta:hover,
+body.christmas-active .btn-full:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 48%, #fbbf24 100%) !important;
+  box-shadow: 0 10px 35px rgba(220, 38, 38, 0.65), 0 0 18px rgba(253, 224, 71, 0.45) !important;
+  transform: translateY(-2px) scale(1.03) !important;
+}
+
+body.christmas-active .btn-outline {
+  border-color: rgba(253, 224, 71, 0.6) !important;
+  color: #fde047 !important;
+}
+
+body.christmas-active .btn-outline:hover {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: #fde047 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* Hero Tab Active State */
+body.christmas-active .showcase-tab-btn.active {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.24) 0%, rgba(16, 185, 129, 0.18) 100%), rgba(6, 20, 16, 0.96) !important;
+  border-color: #fbbf24 !important;
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.2) !important;
+}
+
+body.christmas-active .showcase-tab-btn.active .tab-icon {
+  background: linear-gradient(135deg, #dc2626, #f59e0b) !important;
+  color: #ffffff !important;
+}
+
+body.christmas-active .showcase-tab-btn.active .tab-text small {
+  color: #fde047 !important;
+}
+
+body.christmas-active .tab-progress-line,
+body.christmas-active .hero-progress-bar {
+  background: linear-gradient(90deg, #dc2626, #fde047, #10b981) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. ABOUT SECTION VISUAL FLOATING CARDS
+   -------------------------------------------------------------------------- */
+body.christmas-active .about-floating-card {
+  background: rgba(8, 28, 22, 0.94) !important;
+  border: 1px solid rgba(253, 224, 71, 0.55) !important;
+  color: #fef08a !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 18px rgba(16, 185, 129, 0.3) !important;
+}
+
+body.christmas-active .about-floating-card i {
+  color: #fde047 !important;
+  -webkit-text-fill-color: #fde047 !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. SERVICES SECTION BADGES & LINKS
+   -------------------------------------------------------------------------- */
+body.christmas-active .service-badge {
+  background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%) !important;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.55) !important;
+  border: 1px solid rgba(253, 224, 71, 0.6) !important;
+}
+
+body.christmas-active .service-features li i {
+  color: #10b981 !important;
+}
+
+body.christmas-active .service-link {
+  color: #fde047 !important;
+}
+
+body.christmas-active .service-link:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.7) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. PROCESS SECTION TIMELINE & NUMBERS
+   -------------------------------------------------------------------------- */
+body.christmas-active .step-number {
+  color: rgba(253, 224, 71, 0.42) !important;
+  text-shadow: 0 0 15px rgba(251, 191, 36, 0.35) !important;
+}
+
+body.christmas-active .process-timeline::before {
+  background: linear-gradient(180deg, #dc2626, #fde047, #10b981) !important;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.55) !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. TECHNOLOGIES GRID (All 19+ Tech Tiles)
+   -------------------------------------------------------------------------- */
+body.christmas-active .tech-item {
+  background: rgba(8, 28, 22, 0.85) !important;
+  border: 1px solid rgba(16, 185, 129, 0.30) !important;
+}
+
+body.christmas-active .tech-item:hover {
+  background: linear-gradient(135deg, rgba(16, 52, 40, 0.95) 0%, rgba(28, 12, 16, 0.98) 100%) !important;
+  border-color: #fde047 !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 22px rgba(251, 191, 36, 0.35) !important;
+  transform: translateY(-4px) !important;
+}
+
+body.christmas-active .tech-item:hover i,
+body.christmas-active .tech-item:hover span {
+  color: #fde047 !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. TEMPLATES SECTION (Cards, Pill Row & Custom Banner)
+   -------------------------------------------------------------------------- */
+body.christmas-active .template-feature-pill {
+  background: rgba(8, 28, 22, 0.88) !important;
+  border: 1px solid rgba(251, 191, 36, 0.38) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.christmas-active .template-feature-pill i {
+  color: #fde047 !important;
+}
+
+body.christmas-active .template-badge {
+  background: rgba(220, 38, 38, 0.2) !important;
+  color: #fde047 !important;
+  border: 1px solid rgba(253, 224, 71, 0.5) !important;
+}
+
+body.christmas-active .template-tags span {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(16, 185, 129, 0.38) !important;
+  color: #fef08a !important;
+}
+
+body.christmas-active .template-tags span i {
+  color: #fde047 !important;
+}
+
+body.christmas-active .templates-custom-banner {
+  background: linear-gradient(135deg, rgba(16, 46, 36, 0.95) 0%, rgba(28, 10, 14, 0.98) 100%) !important;
+  border: 1px solid rgba(253, 224, 71, 0.52) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(220, 38, 38, 0.25) !important;
+}
+
+.template-card--christmas {
+  border: 1.5px solid rgba(253, 224, 71, 0.65) !important;
+  background: linear-gradient(145deg, rgba(22, 42, 34, 0.96) 0%, rgba(28, 10, 14, 0.98) 100%) !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 26px rgba(220, 38, 38, 0.32) !important;
+}
+
+/* --------------------------------------------------------------------------
+   14. PORTFOLIO & CASE STUDIES
+   -------------------------------------------------------------------------- */
+body.christmas-active .active-dev-banner {
+  background: rgba(8, 28, 22, 0.92) !important;
+  border: 1px solid rgba(253, 224, 71, 0.48) !important;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.22) !important;
+}
+
+body.christmas-active .dev-pulse {
+  background: #10b981 !important;
+  box-shadow: 0 0 12px #10b981 !important;
+}
+
+body.christmas-active .priority-badge {
+  background: linear-gradient(135deg, #dc2626, #f59e0b) !important;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.55) !important;
+}
+
+body.christmas-active .portfolio-tag {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(253, 224, 71, 0.45) !important;
+  color: #fde047 !important;
+}
+
+body.christmas-active .metric-chip {
+  background: rgba(6, 22, 18, 0.90) !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+}
+
+body.christmas-active .metric-val {
+  color: #fde047 !important;
+  text-shadow: 0 0 12px rgba(253, 224, 71, 0.55) !important;
+}
+
+body.christmas-active .case-point {
+  border-left-color: #dc2626 !important;
+}
+
+body.christmas-active .case-icon-problem {
+  color: #ef4444 !important;
+}
+
+body.christmas-active .case-tech-tags span {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  color: #fef08a !important;
+}
+
+/* --------------------------------------------------------------------------
+   15. TEAM SECTION (Festive Holiday Santa Badges)
+   -------------------------------------------------------------------------- */
+body.christmas-active .team-avatar {
+  border: 2px solid #fbbf24 !important;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.45) !important;
+  position: relative !important;
+}
+
+body.christmas-active .team-avatar::after {
+  content: "🎅";
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  font-size: 1.15rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+  animation: xmasBellBob 2.8s ease-in-out infinite;
+}
+
+body.christmas-active .team-role {
+  color: #fde047 !important;
+}
+
+body.christmas-active .team-social a:hover {
+  background: linear-gradient(135deg, #dc2626, #f59e0b) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 14px rgba(220, 38, 38, 0.55) !important;
+}
+
+/* --------------------------------------------------------------------------
+   16. TESTIMONIALS SECTION
+   -------------------------------------------------------------------------- */
+body.christmas-active .testimonial-rating i {
+  color: #fde047 !important;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.7) !important;
+}
+
+body.christmas-active .client-avatar {
+  border: 2px solid #fbbf24 !important;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.45) !important;
+}
+
+body.christmas-active .slider-nav-btn {
+  background: rgba(8, 28, 22, 0.9) !important;
+  border-color: rgba(253, 224, 71, 0.45) !important;
+  color: #fde047 !important;
+}
+
+body.christmas-active .slider-nav-btn:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.65) !important;
+}
+
+body.christmas-active .testimonial-dots .dot.active {
+  background: #dc2626 !important;
+  box-shadow: 0 0 10px #fde047 !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. CTA BANNER & CONTACT FORM
+   -------------------------------------------------------------------------- */
+body.christmas-active .cta-banner {
+  background: linear-gradient(135deg, rgba(18, 48, 38, 0.95) 0%, rgba(28, 10, 14, 0.98) 100%) !important;
+  border-top: 1px solid rgba(253, 224, 71, 0.45) !important;
+  border-bottom: 1px solid rgba(253, 224, 71, 0.45) !important;
+}
+
+body.christmas-active .cta-orb-1 {
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.32) 0%, transparent 70%) !important;
+}
+
+body.christmas-active .cta-orb-2 {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.32) 0%, transparent 70%) !important;
+}
+
+body.christmas-active .contact-form input,
+body.christmas-active .contact-form select,
+body.christmas-active .contact-form textarea {
+  background: rgba(5, 18, 14, 0.90) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  color: #f8fafc !important;
+}
+
+body.christmas-active .contact-form input:focus,
+body.christmas-active .contact-form select:focus,
+body.christmas-active .contact-form textarea:focus {
+  border-color: #fde047 !important;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.38) !important;
+}
+
+/* --------------------------------------------------------------------------
+   18. FOOTER
+   -------------------------------------------------------------------------- */
+body.christmas-active .footer {
+  background: linear-gradient(180deg, #071e17 0%, #030b09 100%) !important;
+  border-top: 1px solid rgba(253, 224, 71, 0.42) !important;
+}
+
+body.christmas-active .footer-social a:hover {
+  background: linear-gradient(135deg, #dc2626, #f59e0b) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(220, 38, 38, 0.65) !important;
+}
+
+body.christmas-active .footer-links a:hover {
+  color: #fde047 !important;
+  padding-left: 6px !important;
+}
+
+/* --------------------------------------------------------------------------
+   19. BURST PARTICLES, FLOATING DOCK, PRELOADER & BACK TO TOP
+   -------------------------------------------------------------------------- */
+.xmas-burst-particle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.5rem;
+  z-index: 9999;
+  animation: xmasParticleFly 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes xmasParticleFly {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot)); opacity: 0; }
+}
+
+body.christmas-active .back-to-top {
+  background: linear-gradient(135deg, #dc2626, #10b981) !important;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45) !important;
+  border-color: rgba(253, 224, 71, 0.55) !important;
+}
+
+body.christmas-active .back-to-top:hover {
+  box-shadow: 0 8px 30px rgba(251, 191, 36, 0.65) !important;
+  transform: translateY(-4px) scale(1.08) !important;
+}
+
+body.christmas-active .preloader-bar span {
+  background: linear-gradient(90deg, #dc2626, #fde047, #10b981) !important;
+  box-shadow: 0 0 12px rgba(253, 224, 71, 0.85) !important;
+}
+
+body.christmas-active .preloader-logo::before {
+  background: conic-gradient(from 0deg, #dc2626, #fde047, #10b981, transparent 65%) !important;
+}
+
+body.christmas-active .btn-sticky-quote {
+  background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.45) !important;
+}
+
+/* ==========================================================================
+   20. CHRISTMAS 50% OFF BEST OFFER NOTIFICATION MODAL
+   ========================================================================== */
+.xmas-promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(2, 10, 8, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.xmas-promo-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.xmas-simple-modal {
+  position: relative;
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: linear-gradient(160deg, #0a241c 0%, #061410 55%, #16080d 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.55);
+  border-top: 3px solid #dc2626;
+  border-radius: 24px;
+  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.88), 0 0 45px rgba(220, 38, 38, 0.28);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.xmas-simple-modal::-webkit-scrollbar {
+  width: 6px;
+}
+.xmas-simple-modal::-webkit-scrollbar-track {
+  background: rgba(6, 20, 16, 0.6);
+}
+.xmas-simple-modal::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.5);
+  border-radius: 4px;
+}
+
+.xmas-promo-overlay.active .xmas-simple-modal {
+  transform: translateY(0) scale(1);
+}
+
+.xmas-promo-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(4, 16, 13, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.xmas-promo-close:hover {
+  background: #dc2626;
+  border-color: #fde047;
+  color: #ffffff;
+  transform: rotate(90deg) scale(1.08);
+}
+
+.xmas-simple-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 225px;
+  overflow: hidden;
+  background: #071d16;
+  flex-shrink: 0;
+}
+
+.xmas-simple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.xmas-simple-modal:hover .xmas-simple-img {
+  transform: scale(1.04);
+}
+
+.xmas-simple-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 20, 16, 0.12) 0%, rgba(6, 20, 16, 0.8) 82%, #071914 100%);
+  pointer-events: none;
+}
+
+.xmas-simple-discount-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.65);
+  border: 1px solid rgba(253, 224, 71, 0.65);
+}
+
+.xmas-simple-body {
+  padding: 22px 26px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.xmas-promo-head-block {
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.xmas-promo-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(253, 224, 71, 0.6);
+  color: #fef08a;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.xmas-promo-pill-tag i {
+  color: #fde047;
+  font-size: 0.75rem;
+}
+
+.xmas-simple-title {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+
+.xmas-simple-desc {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.xmas-promo-deal-highlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.18) 0%, rgba(8, 28, 22, 0.96) 50%, rgba(16, 185, 129, 0.22) 100%);
+  border: 1.5px solid #fbbf24;
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin: 12px 0 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(251, 191, 36, 0.10), 0 0 25px rgba(220, 38, 38, 0.18);
+  gap: 14px;
+}
+
+.xmas-deal-badge-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+}
+
+.xmas-deal-percent {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 0.95;
+  background: linear-gradient(135deg, #ffffff 10%, #fde047 50%, #ef4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(251, 191, 36, 0.65);
+}
+
+.xmas-deal-off {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: #fde047;
+  line-height: 1.1;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.6);
+}
+
+.xmas-deal-limited {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: linear-gradient(90deg, #dc2626, #b91c1c);
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-top: 5px;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+}
+
+.xmas-deal-divider {
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(180deg, transparent, rgba(253, 224, 71, 0.85), transparent);
+}
+
+.xmas-deal-price-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1.3;
+}
+
+.xmas-deal-price-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fef08a;
+  margin-bottom: 2px;
+}
+
+.xmas-deal-price-figure {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1;
+}
+
+.xmas-deal-currency {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fbbf24;
+  letter-spacing: 0.02em;
+}
+
+.xmas-deal-amount {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 2px 14px rgba(16, 185, 129, 0.55), 0 0 25px rgba(253, 224, 71, 0.4);
+}
+
+.xmas-deal-upwards {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 5px;
+}
+
+.xmas-simple-perks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.xmas-perk-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #f1f5f9;
+}
+
+.xmas-perk-pill i {
+  color: #fde047;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.xmas-perk-pill strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.xmas-perk-pill small {
+  display: block;
+  font-size: 0.70rem;
+  color: #94a3b8;
+}
+
+.xmas-simple-cta-btn {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff !important;
+  font-size: 0.96rem;
+  font-weight: 800;
+  padding: 14px 22px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none !important;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 12px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.xmas-simple-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.65);
+}
+
+.xmas-simple-sub-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+  text-align: center;
+}
+
+.xmas-simple-sub-btn:hover {
+  color: #fde047;
+}
+
+.xmas-simple-sub-btn i {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.xmas-simple-sub-btn:hover i {
+  transform: translateX(3px);
+}
+
+@media (max-width: 600px) {
+  .xmas-promo-overlay {
+    padding: 10px;
+  }
+  .xmas-simple-modal {
+    max-width: calc(100vw - 20px) !important;
+    max-height: 88vh !important;
+    border-radius: 18px !important;
+  }
+  .xmas-promo-close {
+    top: 10px !important;
+    right: 10px !important;
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.9rem !important;
+  }
+  .xmas-simple-img-wrap {
+    height: 135px !important;
+  }
+  .xmas-simple-discount-badge {
+    bottom: 8px !important;
+    left: 10px !important;
+    padding: 4px 10px !important;
+    font-size: 0.65rem !important;
+  }
+  .xmas-simple-body {
+    padding: 14px 14px 16px !important;
+  }
+  .xmas-promo-head-block {
+    margin-bottom: 8px !important;
+  }
+  .xmas-promo-pill-tag {
+    font-size: 0.64rem !important;
+    padding: 2px 8px !important;
+    margin-bottom: 4px !important;
+  }
+  .xmas-simple-title {
+    font-size: 1.15rem !important;
+    line-height: 1.25 !important;
+    margin: 0 0 3px !important;
+  }
+  .xmas-simple-desc {
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+  }
+  .xmas-promo-deal-highlight {
+    padding: 10px 12px !important;
+    margin: 10px 0 12px !important;
+    gap: 8px !important;
+    border-radius: 14px !important;
+  }
+  .xmas-deal-percent {
+    font-size: 1.85rem !important;
+  }
+  .xmas-deal-off {
+    font-size: 0.92rem !important;
+  }
+  .xmas-deal-limited {
+    font-size: 0.58rem !important;
+    padding: 1px 6px !important;
+  }
+  .xmas-deal-divider {
+    height: 48px !important;
+  }
+  .xmas-deal-price-label {
+    font-size: 0.65rem !important;
+  }
+  .xmas-deal-currency {
+    font-size: 0.88rem !important;
+  }
+  .xmas-deal-amount {
+    font-size: 1.85rem !important;
+  }
+  .xmas-deal-upwards {
+    font-size: 0.68rem !important;
+  }
+  .xmas-simple-perks {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+  }
+  .xmas-perk-pill {
+    padding: 7px 9px !important;
+    border-radius: 9px !important;
+    gap: 8px !important;
+  }
+  .xmas-perk-pill i {
+    font-size: 0.9rem !important;
+  }
+  .xmas-perk-pill strong {
+    font-size: 0.76rem !important;
+    line-height: 1.2 !important;
+  }
+  .xmas-perk-pill small {
+    font-size: 0.64rem !important;
+  }
+  .xmas-simple-cta-btn {
+    font-size: 0.84rem !important;
+    padding: 11px 14px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+    margin-bottom: 8px !important;
+  }
+  .xmas-simple-sub-btn {
+    font-size: 0.76rem !important;
+    padding: 4px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .xmas-simple-perks {
+    grid-template-columns: 1fr !important;
+  }
+  .xmas-promo-deal-highlight {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .xmas-deal-divider {
+    width: 80% !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.8), transparent) !important;
+  }
+}
+
+/* ==========================================================================
+   21. CHRISTMAS THEME RESPONSIVE ABOUT SECTION (< 992px)
+   ========================================================================== */
+@media (min-width: 992px) {
+  .about-floating-badges-row {
+    display: contents;
+  }
+}
+
+@media (max-width: 991px) {
+  body.christmas-active .about-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  body.christmas-active .about-visual {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  body.christmas-active .about-image-wrap {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 0 0 !important;
+    margin: 0 auto !important;
+  }
+
+  body.christmas-active .about-img-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 24px 20px 20px !important;
+    margin: 0 auto !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(16, 185, 129, 0.25) !important;
+    border: 1px solid rgba(253, 224, 71, 0.45) !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.christmas-active .about-img-card:hover {
+    transform: none !important;
+  }
+
+  body.christmas-active .about-floating-badges-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin-top: 14px !important;
+  }
+
+  body.christmas-active .about-floating-card {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    animation: none !important;
+    padding: 7px 14px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    border-radius: 50px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  body.christmas-active .about-content {
+    order: 2 !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   22. CHRISTMAS THEME CONTACT DETAILS CARD (BALANCED PADDING & HOLIDAY LUXURY)
+   ========================================================================== */
+body.christmas-active .contact-info {
+  background: linear-gradient(150deg, rgba(10, 32, 26, 0.96) 0%, rgba(5, 15, 13, 0.98) 100%) !important;
+  border: 1.5px solid rgba(253, 224, 71, 0.45) !important;
+  border-top: 2.5px solid #dc2626 !important;
+  border-radius: 24px !important;
+  padding: 34px 28px !important;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(16, 185, 129, 0.16) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 22px !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+body.christmas-active .contact-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #fde047;
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(253, 224, 71, 0.52);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+
+body.christmas-active .contact-card-title {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+body.christmas-active .contact-card-desc {
+  font-size: 0.88rem;
+  color: #a7f3d0;
+  line-height: 1.55;
+  margin: 0;
+}
+
+body.christmas-active .contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+body.christmas-active .contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(16, 185, 129, 0.20);
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+body.christmas-active .contact-info-item:hover {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(253, 224, 71, 0.48);
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+body.christmas-active .contact-item-text h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fde047;
+  margin: 0 0 3px;
+  line-height: 1.2;
+}
+
+body.christmas-active .contact-item-text a,
+body.christmas-active .contact-item-text p {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.45;
+  margin: 0;
+  word-break: break-word;
+}
+
+body.christmas-active .contact-social-wrap {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.christmas-active .contact-social-label {
+  display: block;
+  font-size: 0.70rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #fef08a;
+  margin-bottom: 10px;
+}
+
+body.christmas-active .contact-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body.christmas-active .contact-social .social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(253, 224, 71, 0.38);
+  color: #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 991px) {
+  body.christmas-active .contact-info {
+    padding: 26px 20px !important;
+    border-radius: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body.christmas-active .contact-info {
+    padding: 22px 16px !important;
+  }
+}

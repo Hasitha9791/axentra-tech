@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="nightSky" cx="65%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#0d3b2e"/>
+      <stop offset="45%" stop-color="#071e1a"/>
+      <stop offset="100%" stop-color="#030a0c"/>
+    </radialGradient>
+    <radialGradient id="goldAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crimsonAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="holoTree" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#10b981" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0.3"/>
+    </linearGradient>
+    <filter id="glowStrong" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Midnight Emerald-Winter Sky -->
+  <rect width="1600" height="900" fill="url(#nightSky)"/>
+
+  <!-- Atmospheric Festive Glow Orbs -->
+  <circle cx="1180" cy="420" r="380" fill="url(#goldAura)"/>
+  <circle cx="320" cy="680" r="360" fill="url(#crimsonAura)"/>
+  <circle cx="1360" cy="180" r="240" fill="url(#crimsonAura)"/>
+
+  <!-- Subtle Distant Futuristic Skyline Silhouette -->
+  <g fill="#041210" opacity="0.72">
+    <rect x="0" y="690" width="1600" height="210"/>
+    <rect x="60" y="610" width="75" height="120"/>
+    <rect x="160" y="570" width="90" height="160"/>
+    <rect x="280" y="630" width="60" height="100"/>
+    <rect x="440" y="590" width="110" height="140"/>
+    <rect x="620" y="640" width="80" height="90"/>
+    <rect x="860" y="580" width="95" height="150"/>
+    <rect x="1380" y="550" width="120" height="180"/>
+    <rect x="1510" y="610" width="90" height="120"/>
+  </g>
+
+  <!-- Holographic Geometric Tech Christmas Tree (Right Focus) -->
+  <g transform="translate(1160, 120)">
+    <!-- Wireframe Cones -->
+    <polygon points="0,40 -145,270 145,270" fill="url(#holoTree)" stroke="#34d399" stroke-width="1.5" opacity="0.55"/>
+    <polygon points="0,140 -195,430 195,430" fill="url(#holoTree)" stroke="#34d399" stroke-width="1.5" opacity="0.55"/>
+    <polygon points="0,260 -250,590 250,590" fill="url(#holoTree)" stroke="#34d399" stroke-width="1.5" opacity="0.55"/>
+    <!-- Spiral Golden Light Circuit Ribbon -->
+    <path d="M0,45 C80,95 -95,155 110,225 C140,265 -140,320 155,390 C190,445 -195,500 215,565" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" fill="none" filter="url(#glowSoft)"/>
+    <path d="M0,45 C-75,110 95,180 -115,250 C-150,305 150,360 -175,445 C-205,500 200,540 -220,580" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="8 8" fill="none" opacity="0.85"/>
+    <!-- Glowing Star Topper -->
+    <polygon points="0,-10 10,18 40,20 16,38 24,66 0,50 -24,66 -16,38 -40,20 -10,18" fill="#fef08a" filter="url(#glowStrong)"/>
+    <!-- Circuit Ornaments -->
+    <g filter="url(#glowSoft)">
+      <circle cx="-55" cy="180" r="8" fill="#ef4444"/>
+      <circle cx="68" cy="210" r="7" fill="#fde047"/>
+      <circle cx="-102" cy="320" r="9" fill="#fde047"/>
+      <circle cx="115" cy="360" r="9" fill="#ef4444"/>
+      <circle cx="-22" cy="390" r="7" fill="#38bdf8"/>
+      <circle cx="-145" cy="490" r="10" fill="#ef4444"/>
+      <circle cx="48" cy="510" r="9" fill="#fde047"/>
+      <circle cx="165" cy="525" r="10" fill="#34d399"/>
+    </g>
+  </g>
+
+  <!-- Warm Golden Bokeh Fairy Lights & Falling Snowflakes -->
+  <g opacity="0.7" filter="url(#glowSoft)">
+    <circle cx="140" cy="140" r="5" fill="#fde047"/>
+    <circle cx="290" cy="220" r="3.5" fill="#ffffff"/>
+    <circle cx="460" cy="110" r="4.5" fill="#fbbf24"/>
+    <circle cx="640" cy="190" r="3" fill="#e0f2fe"/>
+    <circle cx="820" cy="130" r="5" fill="#fde047"/>
+    <circle cx="960" cy="260" r="4" fill="#ffffff"/>
+    <circle cx="1440" cy="240" r="6" fill="#fde047"/>
+    <circle cx="1510" cy="380" r="4" fill="#ef4444"/>
+    <circle cx="210" cy="460" r="4" fill="#ffffff"/>
+    <circle cx="520" cy="760" r="5" fill="#fbbf24"/>
+    <circle cx="780" cy="690" r="3.5" fill="#e0f2fe"/>
+    <circle cx="1390" cy="710" r="6" fill="#fde047"/>
+  </g>
+</svg>

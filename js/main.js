@@ -1569,16 +1569,16 @@ function initTechKineticCanvas() {
     { r: 56, g: 189, b: 248 }
   ];
 
-  // Festive Halloween Cyberpunk palette (Pumpkin Orange, Golden Amber, Cyber Purple, Fiery Orange)
-  const PALETTE_HALLOWEEN = [
-    { r: 255, g: 122, b: 0 },
-    { r: 255, g: 190, b: 11 },
-    { r: 157, g: 78, b: 221 },
-    { r: 255, g: 59, b: 0 }
+  // Festive Christmas Winter Wonderland palette (Frost Snow, Champagne Gold, Festive Emerald, Ruby Red)
+  const PALETTE_CHRISTMAS = [
+    { r: 224, g: 242, b: 254 },
+    { r: 253, g: 224, b: 71 },
+    { r: 16, g: 185, b: 129 },
+    { r: 239, g: 68, b: 68 }
   ];
 
   function getActivePalette() {
-    return document.body.classList.contains("halloween-active") ? PALETTE_HALLOWEEN : PALETTE_DEFAULT;
+    return document.body.classList.contains("christmas-active") ? PALETTE_CHRISTMAS : PALETTE_DEFAULT;
   }
 
   let particles = [];
@@ -1687,7 +1687,7 @@ function initTechKineticCanvas() {
     const maxDist = width < 768 ? 85 : 115;
     const maxDistSq = maxDist * maxDist;
     const len = particles.length;
-    const isHw = document.body.classList.contains("halloween-active");
+    const isXmas = document.body.classList.contains("christmas-active");
 
     ctx.beginPath();
     for (let i = 0; i < len; i++) {
@@ -1702,7 +1702,7 @@ function initTechKineticCanvas() {
         }
       }
     }
-    ctx.strokeStyle = isHw ? "rgba(255, 122, 0, 0.22)" : "rgba(0, 229, 255, 0.18)";
+    ctx.strokeStyle = isXmas ? "rgba(253, 224, 71, 0.22)" : "rgba(0, 229, 255, 0.18)";
     ctx.lineWidth = 0.85;
     ctx.stroke();
   }

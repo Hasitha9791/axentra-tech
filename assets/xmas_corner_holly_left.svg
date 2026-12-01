@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <linearGradient id="pineL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#198754"/>
+      <stop offset="55%" stop-color="#0f5132"/>
+      <stop offset="100%" stop-color="#072c1c"/>
+    </linearGradient>
+    <linearGradient id="hollyL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2ecc71"/>
+      <stop offset="100%" stop-color="#146c43"/>
+    </linearGradient>
+    <radialGradient id="baubleRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff6b7a"/>
+      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <radialGradient id="baubleGold" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </radialGradient>
+    <radialGradient id="berry" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ff8fa3"/>
+      <stop offset="55%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <filter id="softGlowL" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Pine Garland Boughs -->
+  <path d="M-8,-8 C45,4 115,8 196,6 C155,22 108,28 60,46 C28,58 18,112 8,186 C-2,125 -8,55 -8,-8 Z" fill="url(#pineL)" opacity="0.96"/>
+  <!-- Fine Pine Needles -->
+  <g stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" opacity="0.55">
+    <path d="M18,12 L42,26 M38,10 L62,24 M62,8 L84,22 M88,7 L108,20 M116,7 L134,18 M142,7 L160,16"/>
+    <path d="M12,32 L30,52 M10,56 L26,76 M8,82 L22,102 M7,108 L18,128 M6,134 L15,154"/>
+  </g>
+
+  <!-- Hanging Strings -->
+  <line x1="82" y1="24" x2="82" y2="90" stroke="#fcd34d" stroke-width="1.3" stroke-dasharray="2 2"/>
+  <line x1="146" y1="14" x2="146" y2="62" stroke="#fcd34d" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <line x1="36" y1="54" x2="36" y2="124" stroke="#fcd34d" stroke-width="1.2"/>
+
+  <!-- Crimson Bauble Ornament -->
+  <rect x="76" y="88" width="12" height="7" rx="2" fill="#f59e0b"/>
+  <circle cx="82" cy="112" r="20" fill="url(#baubleRed)" stroke="#fca5a5" stroke-width="0.9"/>
+  <path d="M64,112 Q82,122 100,112" stroke="#fde68a" stroke-width="1.8" fill="none" opacity="0.85"/>
+  <circle cx="75" cy="105" r="4" fill="#ffffff" opacity="0.45"/>
+
+  <!-- Golden Star Ornament -->
+  <polygon points="146,56 150,66 161,67 152,74 155,84 146,78 137,84 140,74 131,67 142,66" fill="url(#baubleGold)" filter="url(#softGlowL)"/>
+
+  <!-- Small Gold Bauble -->
+  <rect x="32" y="122" width="8" height="5" rx="1.5" fill="#fef08a"/>
+  <circle cx="36" cy="138" r="13" fill="url(#baubleGold)" stroke="#fef08a" stroke-width="0.8"/>
+  <circle cx="32" cy="133" r="3" fill="#ffffff" opacity="0.5"/>
+
+  <!-- Holly Leaves Cluster -->
+  <path d="M24,24 C40,14 54,18 66,34 C50,36 42,46 34,56 C24,44 18,34 24,24 Z" fill="url(#hollyL)" stroke="#86efac" stroke-width="0.9"/>
+  <path d="M18,28 C6,42 8,58 22,74 C28,58 40,52 50,48 C38,38 30,28 18,28 Z" fill="url(#hollyL)" stroke="#86efac" stroke-width="0.9"/>
+
+  <!-- Holly Red Berries -->
+  <circle cx="28" cy="34" r="6.5" fill="url(#berry)"/>
+  <circle cx="39" cy="31" r="6" fill="url(#berry)"/>
+  <circle cx="33" cy="43" r="6.2" fill="url(#berry)"/>
+  <circle cx="26" cy="32" r="1.8" fill="#ffffff" opacity="0.7"/>
+  <circle cx="37" cy="29" r="1.6" fill="#ffffff" opacity="0.7"/>
+  <circle cx="31" cy="41" r="1.6" fill="#ffffff" opacity="0.7"/>
+
+  <!-- Warm Fairy Light Dots -->
+  <g filter="url(#softGlowL)">
+    <circle cx="58" cy="22" r="3.2" fill="#fde047"/>
+    <circle cx="114" cy="16" r="3.5" fill="#fef08a"/>
+    <circle cx="172" cy="12" r="2.8" fill="#fbbf24"/>
+    <circle cx="16" cy="96" r="3.2" fill="#fde047"/>
+    <circle cx="12" cy="148" r="2.6" fill="#f87171"/>
+  </g>
+</svg>

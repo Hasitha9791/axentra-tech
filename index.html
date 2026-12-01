@@ -115,7 +115,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#ff7a00" />
+  <meta name="theme-color" content="#dc2626" />
 
   <!-- Performance Preconnects & DNS Prefetching -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -124,7 +124,7 @@
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 
   <!-- Preload Critical LCP Hero Image & Brand Assets -->
-  <link rel="preload" as="image" href="assets/halloween_hero_banner.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/christmas_hero_banner.svg" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/logo1.png" fetchpriority="high" />
 
   <!-- Asynchronous Non-Blocking Google Fonts with display: swap -->
@@ -136,38 +136,38 @@
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=5.5" />
+  <link rel="stylesheet" href="css/style.css?v=6.0" />
 
-  <!-- Halloween Festive Season Stylesheet -->
-  <link rel="stylesheet" href="css/halloween.css?v=5.5" />
+  <!-- Christmas Festive Season Stylesheet -->
+  <link rel="stylesheet" href="css/christmas.css?v=6.0" />
 
-  <!-- Ultra-Bright Luminous Hero Accents (High Contrast & Legibility) -->
+  <!-- Ultra-Bright Luminous Hero Accents & Critical Inlined Christmas Layout -->
   <style id="hero-live-accent-theme">
-    body.halloween-active #navbar {
+    body.christmas-active #navbar {
       padding-top: 0 !important;
       padding-bottom: 4px !important;
     }
-    body.halloween-active #navbar.scrolled {
+    body.christmas-active #navbar.scrolled {
       padding-top: 0 !important;
       padding-bottom: 4px !important;
     }
-    body.halloween-active .nav-container {
+    body.christmas-active .nav-container {
       padding-top: 4px !important;
       padding-bottom: 4px !important;
     }
-    body.halloween-active .hero-slide {
+    body.christmas-active .hero-slide {
       padding-top: 76px !important;
       padding-bottom: 70px !important;
     }
     @media (max-width: 768px) {
-      body.halloween-active .hero-slide {
+      body.christmas-active .hero-slide {
         padding-top: 66px !important;
         padding-bottom: 50px !important;
       }
     }
 
     /* Ultra-Slim Header Banner: Strictly 1 Line, No Second Row, Max Hero Visibility */
-    .hw-announcement-bar {
+    .xmas-announcement-bar {
       height: 28px !important;
       min-height: 28px !important;
       max-height: 28px !important;
@@ -180,7 +180,7 @@
       white-space: nowrap !important;
       font-size: 0.74rem !important;
     }
-    .hw-announcement-inner {
+    .xmas-announcement-inner {
       display: flex !important;
       flex-direction: row !important;
       flex-wrap: nowrap !important;
@@ -193,10 +193,10 @@
       white-space: nowrap !important;
       overflow: hidden !important;
     }
-    .hw-announcement-inner * {
+    .xmas-announcement-inner * {
       white-space: nowrap !important;
     }
-    .hw-announcement-badge {
+    .xmas-announcement-badge {
       display: inline-flex !important;
       align-items: center !important;
       padding: 1px 7px !important;
@@ -204,7 +204,7 @@
       line-height: 1.3 !important;
       flex-shrink: 0 !important;
     }
-    .hw-announcement-btn {
+    .xmas-announcement-btn {
       display: inline-flex !important;
       align-items: center !important;
       padding: 2px 10px !important;
@@ -212,7 +212,7 @@
       line-height: 1.3 !important;
       flex-shrink: 0 !important;
     }
-    .hw-theme-toggle {
+    .xmas-theme-toggle {
       display: inline-flex !important;
       align-items: center !important;
       padding: 1px 8px !important;
@@ -221,34 +221,34 @@
       flex-shrink: 0 !important;
     }
     @media (max-width: 991px) {
-      .hw-announcement-badge { display: none !important; }
-      .hw-announcement-bar { height: 26px !important; min-height: 26px !important; max-height: 26px !important; line-height: 26px !important; }
+      .xmas-announcement-badge { display: none !important; }
+      .xmas-announcement-bar { height: 26px !important; min-height: 26px !important; max-height: 26px !important; line-height: 26px !important; }
     }
     @media (max-width: 768px) {
-      .hw-announcement-bar { height: 26px !important; min-height: 26px !important; max-height: 26px !important; line-height: 26px !important; padding: 0 8px !important; }
-      .hw-theme-toggle { display: none !important; }
-      .hw-btn-extra { display: none !important; }
-      .hw-text-desktop { display: none !important; }
-      .hw-text-mobile { display: inline !important; }
+      .xmas-announcement-bar { height: 26px !important; min-height: 26px !important; max-height: 26px !important; line-height: 26px !important; padding: 0 8px !important; }
+      .xmas-theme-toggle { display: none !important; }
+      .xmas-btn-extra { display: none !important; }
+      .xmas-text-desktop { display: none !important; }
+      .xmas-text-mobile { display: inline !important; }
     }
     @media (max-width: 420px) {
-      .hw-announcement-bar { height: 24px !important; min-height: 24px !important; max-height: 24px !important; line-height: 24px !important; font-size: 0.68rem !important; }
+      .xmas-announcement-bar { height: 24px !important; min-height: 24px !important; max-height: 24px !important; line-height: 24px !important; font-size: 0.68rem !important; }
     }
 
-    /* Inlined Deal Highlight for Immediate Render */
-    .hw-promo-deal-highlight {
+    /* Inlined Christmas Deal Highlight for Immediate Render */
+    .xmas-promo-deal-highlight {
       display: flex;
       align-items: center;
       justify-content: space-around;
-      background: linear-gradient(135deg, rgba(255, 122, 0, 0.16) 0%, rgba(26, 10, 44, 0.95) 50%, rgba(157, 78, 221, 0.20) 100%);
-      border: 1.5px solid #ffbe0b;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.18) 0%, rgba(8, 28, 22, 0.96) 50%, rgba(16, 185, 129, 0.22) 100%);
+      border: 1.5px solid #fbbf24;
       border-radius: 18px;
       padding: 14px 18px;
       margin: 12px 0 16px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(255, 122, 0, 0.12), 0 0 25px rgba(255, 190, 11, 0.18);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(251, 191, 36, 0.10), 0 0 25px rgba(220, 38, 38, 0.18);
       gap: 14px;
     }
-    .hw-deal-badge-box {
+    .xmas-deal-badge-box {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -256,27 +256,27 @@
       text-align: center;
       flex: 1;
     }
-    .hw-deal-percent {
+    .xmas-deal-percent {
       font-family: var(--font-display, 'Space Grotesk', sans-serif);
       font-size: 2.3rem;
       font-weight: 900;
       line-height: 0.95;
-      background: linear-gradient(135deg, #ffffff 10%, #ffd166 45%, #ff7a00 100%);
+      background: linear-gradient(135deg, #ffffff 10%, #fde047 50%, #ef4444 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      text-shadow: 0 0 20px rgba(255, 122, 0, 0.7);
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.65);
     }
-    .hw-deal-off {
+    .xmas-deal-off {
       font-family: var(--font-display, 'Space Grotesk', sans-serif);
       font-size: 1.15rem;
       font-weight: 900;
       letter-spacing: 0.16em;
-      color: #ffbe0b;
+      color: #fde047;
       line-height: 1.1;
-      text-shadow: 0 0 10px rgba(255, 190, 11, 0.6);
+      text-shadow: 0 0 10px rgba(253, 224, 71, 0.6);
     }
-    .hw-deal-limited {
+    .xmas-deal-limited {
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -285,18 +285,18 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #ffffff;
-      background: linear-gradient(90deg, #ff7a00, #ff5400);
+      background: linear-gradient(90deg, #dc2626, #b91c1c);
       padding: 2px 8px;
       border-radius: 12px;
       margin-top: 5px;
-      box-shadow: 0 2px 8px rgba(255, 122, 0, 0.4);
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
     }
-    .hw-deal-divider {
+    .xmas-deal-divider {
       width: 1px;
       height: 64px;
-      background: linear-gradient(180deg, transparent, rgba(255, 190, 11, 0.8), transparent);
+      background: linear-gradient(180deg, transparent, rgba(253, 224, 71, 0.85), transparent);
     }
-    .hw-deal-price-box {
+    .xmas-deal-price-box {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -304,76 +304,76 @@
       text-align: center;
       flex: 1.3;
     }
-    .hw-deal-price-label {
+    .xmas-deal-price-label {
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #ffd166;
+      color: #fef08a;
       margin-bottom: 2px;
     }
-    .hw-deal-price-figure {
+    .xmas-deal-price-figure {
       display: flex;
       align-items: baseline;
       justify-content: center;
       gap: 6px;
       line-height: 1;
     }
-    .hw-deal-currency {
+    .xmas-deal-currency {
       font-size: 1.05rem;
       font-weight: 800;
-      color: #ff7a00;
+      color: #fbbf24;
       letter-spacing: 0.02em;
     }
-    .hw-deal-amount {
+    .xmas-deal-amount {
       font-family: var(--font-display, 'Space Grotesk', sans-serif);
       font-size: 2.3rem;
       font-weight: 900;
       color: #ffffff;
       line-height: 1;
-      text-shadow: 0 2px 14px rgba(255, 122, 0, 0.65), 0 0 25px rgba(255, 190, 11, 0.4);
+      text-shadow: 0 2px 14px rgba(16, 185, 129, 0.55), 0 0 25px rgba(253, 224, 71, 0.4);
     }
-    .hw-deal-upwards {
+    .xmas-deal-upwards {
       font-size: 0.74rem;
       font-weight: 800;
-      color: #00ff88;
+      color: #34d399;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-top: 5px;
     }
     @media (max-width: 600px) {
-      .hw-promo-deal-highlight {
+      .xmas-promo-deal-highlight {
         padding: 12px 10px;
         gap: 8px;
       }
-      .hw-deal-percent,
-      .hw-deal-amount {
+      .xmas-deal-percent,
+      .xmas-deal-amount {
         font-size: 1.75rem;
       }
-      .hw-deal-off {
+      .xmas-deal-off {
         font-size: 0.95rem;
       }
-      .hw-deal-currency {
+      .xmas-deal-currency {
         font-size: 0.88rem;
       }
-      .hw-deal-price-label,
-      .hw-deal-upwards {
+      .xmas-deal-price-label,
+      .xmas-deal-upwards {
         font-size: 0.65rem;
       }
-      .hw-deal-divider {
+      .xmas-deal-divider {
         height: 52px;
       }
     }
     @media (max-width: 380px) {
-      .hw-promo-deal-highlight {
+      .xmas-promo-deal-highlight {
         flex-direction: column;
         gap: 12px;
         padding: 12px 8px;
       }
-      .hw-deal-divider {
+      .xmas-deal-divider {
         width: 80%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255, 190, 11, 0.8), transparent);
+        background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.85), transparent);
       }
     }
 
@@ -405,9 +405,9 @@
     }
 
     /* Promote fixed layers to dedicated GPU compositor textures */
-    .hw-web-corner,
-    .hw-corner-pumpkins,
-    .hw-announcement-bar,
+    .xmas-garland-corner,
+    .xmas-corner-gifts,
+    .xmas-announcement-bar,
     .mobile-sticky-cta-bar,
     #navbar,
     .tech-canvas {
@@ -416,11 +416,11 @@
     }
 
     /* Lightweight shadows for festive corners */
-    .hw-web-corner {
-      filter: drop-shadow(0 2px 8px rgba(255, 122, 0, 0.35)) !important;
+    .xmas-garland-corner {
+      filter: drop-shadow(0 2px 8px rgba(251, 191, 36, 0.35)) !important;
     }
-    .hw-corner-pumpkins {
-      filter: drop-shadow(0 -4px 14px rgba(255, 122, 0, 0.45)) !important;
+    .xmas-corner-gifts {
+      filter: drop-shadow(0 -4px 14px rgba(251, 191, 36, 0.42)) !important;
     }
 
     /* Replace CPU-heavy orb filter blur with pure radial gradients */
@@ -429,28 +429,13 @@
       will-change: transform;
     }
     .orb-1 {
-      background: radial-gradient(circle, rgba(15, 191, 123, 0.12) 0%, transparent 70%) !important;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%) !important;
     }
     .orb-2 {
-      background: radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, transparent 70%) !important;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.10) 0%, transparent 70%) !important;
     }
     .orb-3 {
-      background: radial-gradient(circle, rgba(15, 191, 123, 0.06) 0%, transparent 70%) !important;
-    }
-
-    /* Hard suppress any old floating mascot tags */
-    .hw-floating-pumpkin,
-    #hwFloatingPumpkin,
-    .hw-pumpkin-tag,
-    .hw-pumpkin-avatar,
-    [class*="hw-floating-pumpkin"] {
-      display: none !important;
-      opacity: 0 !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      width: 0 !important;
-      height: 0 !important;
-      overflow: hidden !important;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.08) 0%, transparent 70%) !important;
     }
 
     .hero-cinematic-title .hero-accent-text,
@@ -465,37 +450,37 @@
     }
 
     .hero-slide-bg {
-      filter: brightness(0.90) contrast(1.10) saturate(1.12) !important;
+      filter: brightness(0.92) contrast(1.08) saturate(1.12) !important;
     }
     .hero-slide-overlay {
       background: 
-      radial-gradient(ellipse 85% 75% at 50% 48%, rgba(3, 6, 15, 0.68) 0%, rgba(3, 6, 15, 0.52) 55%, rgba(3, 6, 15, 0.88) 100%),
-      linear-gradient(180deg, rgba(3, 6, 15, 0.85) 0%, rgba(3, 6, 15, 0.30) 20%, rgba(3, 6, 15, 0.35) 75%, rgba(3, 6, 15, 0.95) 100%) !important;
+      radial-gradient(ellipse 85% 75% at 50% 48%, rgba(3, 12, 10, 0.64) 0%, rgba(3, 12, 10, 0.48) 55%, rgba(3, 10, 8, 0.88) 100%),
+      linear-gradient(180deg, rgba(3, 12, 10, 0.85) 0%, rgba(3, 12, 10, 0.28) 20%, rgba(3, 12, 10, 0.34) 75%, rgba(3, 10, 8, 0.95) 100%) !important;
     }
     .hero-cinematic-title {
       color: #ffffff !important;
       text-shadow: 0 3px 20px rgba(0, 0, 0, 0.98), 0 2px 6px rgba(0, 0, 0, 0.95) !important;
     }
 
-    /* Slide 1: Festive Cyberpunk Halloween Luminous Pumpkin Orange & Amber */
-    .hero-slide-content-center .hero-accent-halloween,
-    .hero-slide.slide-halloween .hero-accent-text,
-    .hero-slide.slide-halloween .gradient-text {
-      color: #ffb703 !important;
-      -webkit-text-fill-color: #ffb703 !important;
+    /* Slide 1: Festive Christmas Champagne Gold & Ruby Glow */
+    .hero-slide-content-center .hero-accent-christmas,
+    .hero-slide.slide-christmas .hero-accent-text,
+    .hero-slide.slide-christmas .gradient-text {
+      color: #fde047 !important;
+      -webkit-text-fill-color: #fde047 !important;
       background: none !important;
       -webkit-background-clip: initial !important;
       background-clip: initial !important;
       text-shadow: 
         0 2px 4px rgba(0, 0, 0, 0.98),
         0 4px 18px rgba(0, 0, 0, 0.95),
-        0 0 25px rgba(255, 122, 0, 0.95),
-        0 0 50px rgba(255, 183, 3, 0.85) !important;
+        0 0 25px rgba(251, 191, 36, 0.95),
+        0 0 50px rgba(220, 38, 38, 0.72) !important;
       filter: none !important;
     }
-    .hero-slide.slide-halloween .trademark {
-      color: #ffb703 !important;
-      text-shadow: 0 0 16px rgba(255, 122, 0, 0.85) !important;
+    .hero-slide.slide-christmas .trademark {
+      color: #fde047 !important;
+      text-shadow: 0 0 16px rgba(251, 191, 36, 0.85) !important;
     }
 
     /* Slide 2: Ultra-Bright Diamond Ice-Cyan (Enterprise SaaS) */
@@ -656,207 +641,149 @@
       font-size: 0.95rem;
     }
 
-    /* Critical Inlined Halloween Corners & Flying Animation System */
-    .hw-web-corner {
+    /* Critical Inlined Christmas Corners & Sky Ambiance */
+    .xmas-garland-corner {
       position: fixed;
       top: 0;
       pointer-events: none;
       z-index: 998;
-      width: 180px;
-      height: 180px;
-      opacity: 0.95;
-      filter: drop-shadow(0 0 16px rgba(255, 122, 0, 0.45));
+      width: 175px;
+      height: 175px;
+      opacity: 0.94;
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.35));
       transition: opacity 0.4s ease;
     }
-    body:not(.halloween-active) .hw-web-corner {
+    body:not(.christmas-active) .xmas-garland-corner {
       display: none !important;
     }
-    .hw-web-left {
+    .xmas-garland-left {
       left: 0;
-      animation: hwWebSwayL 8s ease-in-out infinite alternate;
+      animation: xmasGarlandSwayL 7s ease-in-out infinite alternate;
     }
-    .hw-web-right {
+    .xmas-garland-right {
       right: 0;
-      animation: hwWebSwayR 8s ease-in-out infinite alternate;
+      animation: xmasGarlandSwayR 7s ease-in-out infinite alternate;
     }
-    @keyframes hwWebSwayL {
+    @keyframes xmasGarlandSwayL {
       0% { transform: translateY(0) rotate(0deg); }
-      100% { transform: translateY(4px) rotate(1.5deg); }
+      100% { transform: translateY(3px) rotate(1.4deg); }
     }
-    @keyframes hwWebSwayR {
+    @keyframes xmasGarlandSwayR {
       0% { transform: translateY(0) rotate(0deg); }
-      100% { transform: translateY(4px) rotate(-1.5deg); }
+      100% { transform: translateY(3px) rotate(-1.4deg); }
     }
 
-    .hw-corner-pumpkins {
+    .xmas-corner-gifts {
       position: fixed;
       bottom: 0;
       left: 0;
       right: auto;
-      width: 200px;
+      width: 210px;
       height: auto;
       pointer-events: none;
       z-index: 991;
-      filter: drop-shadow(0 -3px 10px rgba(255, 122, 0, 0.4));
-      animation: hwPumpkinGlowPulse 4s ease-in-out infinite alternate;
+      filter: drop-shadow(0 -3px 10px rgba(251, 191, 36, 0.38));
+      animation: xmasGiftPulse 4.5s ease-in-out infinite alternate;
       user-select: none;
       transform: translateZ(0);
     }
-    body:not(.halloween-active) .hw-corner-pumpkins {
+    body:not(.christmas-active) .xmas-corner-gifts {
       display: none !important;
     }
-    /* GPU-Only Keyframe Animation - Zero software filter recalculations */
-    @keyframes hwPumpkinGlowPulse {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-        opacity: 0.92;
-      }
-      100% {
-        transform: translate3d(0, -2px, 0) scale(1.02);
-        opacity: 1;
-      }
+    @keyframes xmasGiftPulse {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.94; }
+      100% { transform: translate3d(0, -2px, 0) scale(1.02); opacity: 1; }
     }
 
-    .hw-fly-wall {
+    .xmas-sky-wall {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 96;
       overflow: hidden;
     }
-    body:not(.halloween-active) .hw-fly-wall {
+    body:not(.christmas-active) .xmas-sky-wall {
       display: none !important;
     }
-    .hw-fly-item {
+    .xmas-fly-item {
       position: absolute;
       pointer-events: none;
       user-select: none;
       will-change: transform;
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
     }
-    .hw-fly-bat-1 {
-      top: 14%;
-      left: -180px;
-      width: 95px;
-      animation: hwFlyPath1 22s linear infinite;
-      animation-delay: 0.5s;
+    .xmas-fly-sleigh {
+      top: 9%;
+      left: -260px;
+      width: 165px;
+      animation: xmasSleighGlide 32s linear infinite;
+      animation-delay: 3s;
     }
-    .hw-fly-bat-2,
-    .hw-fly-bat-3 {
-      display: none !important;
+    .xmas-drift-flake-1 {
+      top: 18%;
+      right: -90px;
+      width: 58px;
+      animation: xmasFlakeDriftLeft 26s ease-in-out infinite;
+      animation-delay: 1s;
     }
-    .hw-fly-ghost-1 {
-      top: 25%;
-      right: -130px;
-      width: 85px;
-      animation: hwDriftGhostLeft 28s ease-in-out infinite;
-      animation-delay: 2s;
-    }
-    .hw-fly-ghost-2 {
-      display: none !important;
-    }
-    .hw-fly-witch {
-      top: 8%;
-      left: -200px;
-      width: 120px;
-      animation: hwFlyWitch 34s linear infinite;
-      animation-delay: 10s;
-    }
-    .hw-fly-pumpkin-wisp {
-      display: none !important;
+    .xmas-drift-flake-2 {
+      top: 52%;
+      left: -80px;
+      width: 46px;
+      animation: xmasFlakeDriftRight 30s ease-in-out infinite;
+      animation-delay: 7s;
     }
 
-    @keyframes hwFlyPath1 {
-      0% { transform: translate3d(0vw, 0px, 0) scale(0.85) rotate(10deg); opacity: 0; }
+    @keyframes xmasSleighGlide {
+      0% { transform: translate3d(0vw, 0px, 0) scale(0.88) rotate(-3deg); opacity: 0; }
       4% { opacity: 0.95; }
-      25% { transform: translate3d(28vw, -30px, 0) scale(1.05) rotate(-6deg); }
-      50% { transform: translate3d(55vw, 25px, 0) scale(0.95) rotate(14deg); }
-      75% { transform: translate3d(82vw, -20px, 0) scale(1.1) rotate(-8deg); }
-      96% { opacity: 0.95; }
-      100% { transform: translate3d(115vw, 15px, 0) scale(0.85) rotate(10deg); opacity: 0; }
+      35% { transform: translate3d(40vw, -18px, 0) scale(1.0) rotate(2deg); }
+      70% { transform: translate3d(78vw, 12px, 0) scale(0.96) rotate(-2deg); }
+      95% { opacity: 0.95; }
+      100% { transform: translate3d(122vw, -10px, 0) scale(0.88) rotate(0deg); opacity: 0; }
     }
-    @keyframes hwFlyPath2 {
-      0% { transform: translate3d(0vw, 0px, 0) scale(0.8) rotate(-12deg); opacity: 0; }
-      4% { opacity: 0.9; }
-      30% { transform: translate3d(32vw, 35px, 0) scale(1.0) rotate(8deg); }
-      60% { transform: translate3d(68vw, -25px, 0) scale(0.9) rotate(-10deg); }
-      96% { opacity: 0.9; }
-      100% { transform: translate3d(115vw, 20px, 0) scale(0.8) rotate(5deg); opacity: 0; }
+    @keyframes xmasFlakeDriftLeft {
+      0% { transform: translate3d(0vw, 0px, 0) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.72; }
+      50% { transform: translate3d(-55vw, 35px, 0) rotate(180deg); }
+      92% { opacity: 0.72; }
+      100% { transform: translate3d(-115vw, -10px, 0) rotate(360deg); opacity: 0; }
     }
-    @keyframes hwFlyPath3 {
-      0% { transform: translate3d(0vw, 0px, 0) scale(0.9) rotate(8deg); opacity: 0; }
-      4% { opacity: 0.95; }
-      25% { transform: translate3d(30vw, -40px, 0) scale(1.1) rotate(-8deg); }
-      55% { transform: translate3d(62vw, 30px, 0) scale(0.95) rotate(12deg); }
-      80% { transform: translate3d(90vw, -15px, 0) scale(1.05) rotate(-5deg); }
-      96% { opacity: 0.95; }
-      100% { transform: translate3d(115vw, 10px, 0) scale(0.9) rotate(8deg); opacity: 0; }
-    }
-    @keyframes hwDriftGhostLeft {
-      0% { transform: translate3d(0vw, 0px, 0) scale(0.85); opacity: 0; }
-      5% { opacity: 0.85; }
-      25% { transform: translate3d(-30vw, 35px, 0) scale(1.0) rotate(6deg); }
-      50% { transform: translate3d(-60vw, -30px, 0) scale(1.1) rotate(-6deg); }
-      75% { transform: translate3d(-85vw, 20px, 0) scale(0.95) rotate(4deg); }
-      95% { opacity: 0.85; }
-      100% { transform: translate3d(-115vw, -10px, 0) scale(0.85); opacity: 0; }
-    }
-    @keyframes hwDriftGhostRight {
-      0% { transform: translate3d(0vw, 0px, 0) scale(0.8); opacity: 0; }
-      5% { opacity: 0.9; }
-      30% { transform: translate3d(35vw, -45px, 0) scale(1.05) rotate(-8deg); }
-      60% { transform: translate3d(70vw, 25px, 0) scale(0.95) rotate(7deg); }
-      95% { opacity: 0.9; }
-      100% { transform: translate3d(115vw, -20px, 0) scale(0.8); opacity: 0; }
-    }
-    @keyframes hwFlyWitch {
-      0% { transform: translate3d(0vw, 0px, 0) scale(0.85) rotate(-5deg); opacity: 0; }
-      4% { opacity: 0.95; }
-      35% { transform: translate3d(40vw, 20px, 0) scale(1.0) rotate(3deg); }
-      70% { transform: translate3d(75vw, -15px, 0) scale(0.95) rotate(-4deg); }
-      96% { opacity: 0.95; }
-      100% { transform: translate3d(118vw, 10px, 0) scale(0.85) rotate(0deg); opacity: 0; }
-    }
-    @keyframes hwFloatUpWisp {
-      0% { transform: translate3d(0, 0px, 0) scale(0.7); opacity: 0; }
-      8% { opacity: 0.9; }
-      30% { transform: translate3d(25px, -35vh, 0) scale(1.0) rotate(8deg); }
-      60% { transform: translate3d(-20px, -70vh, 0) scale(1.08) rotate(-8deg); }
-      90% { opacity: 0.9; }
-      100% { transform: translate3d(15px, -105vh, 0) scale(0.7); opacity: 0; }
+    @keyframes xmasFlakeDriftRight {
+      0% { transform: translate3d(0vw, 0px, 0) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.65; }
+      50% { transform: translate3d(55vw, -30px, 0) rotate(-180deg); }
+      92% { opacity: 0.65; }
+      100% { transform: translate3d(115vw, 18px, 0) rotate(-360deg); opacity: 0; }
     }
 
     @media (max-width: 991px) {
-      .hw-web-corner { width: 90px; height: 90px; }
-      .hw-corner-pumpkins { width: 140px; }
+      .xmas-garland-corner { width: 95px; height: 95px; }
+      .xmas-corner-gifts { width: 135px; }
     }
 
     @media (max-width: 768px) {
-      .hw-web-corner { width: 60px !important; height: 60px !important; opacity: 0.82 !important; }
-      .hw-corner-pumpkins {
+      .xmas-garland-corner { width: 62px !important; height: 62px !important; opacity: 0.85 !important; }
+      .xmas-corner-gifts {
         bottom: 66px !important;
         left: 0 !important;
         right: auto !important;
-        width: 80px !important;
-        opacity: 0.85 !important;
+        width: 82px !important;
+        opacity: 0.88 !important;
         z-index: 991 !important;
       }
-      .hw-fly-bat-1 { width: 55px !important; }
-      .hw-fly-bat-2 { display: none !important; }
-      .hw-fly-bat-3 { display: none !important; }
-      .hw-fly-ghost-1 { width: 55px !important; }
-      .hw-fly-ghost-2 { display: none !important; }
-      .hw-fly-witch { display: none !important; }
-      .hw-fly-pumpkin-wisp { display: none !important; }
+      .xmas-fly-sleigh { width: 105px !important; top: 11% !important; }
+      .xmas-drift-flake-1 { width: 42px !important; }
+      .xmas-drift-flake-2 { display: none !important; }
     }
 
     @media (max-width: 480px) {
-      .hw-web-corner { width: 48px !important; height: 48px !important; opacity: 0.75 !important; }
-      .hw-corner-pumpkins {
+      .xmas-garland-corner { width: 48px !important; height: 48px !important; opacity: 0.78 !important; }
+      .xmas-corner-gifts {
         bottom: 66px !important;
         left: -4px !important;
         width: 68px !important;
-        opacity: 0.75 !important;
+        opacity: 0.78 !important;
       }
     }
 
@@ -1021,7 +948,7 @@
     }
 
     /* ==========================================================================
-       CONTACT DETAILS CARD (PREMIUM UI/UX WITH BALANCED PADDING & HALLOWEEN ACCENTS)
+       CONTACT DETAILS CARD (PREMIUM UI/UX WITH BALANCED PADDING & CHRISTMAS ACCENTS)
        ========================================================================== */
     .contact-grid {
       display: grid !important;
@@ -1031,12 +958,12 @@
     }
 
     .contact-info {
-      background: linear-gradient(150deg, rgba(28, 12, 46, 0.96) 0%, rgba(14, 5, 24, 0.98) 100%) !important;
-      border: 1.5px solid rgba(255, 170, 0, 0.45) !important;
-      border-top: 2.5px solid #ffbe0b !important;
+      background: linear-gradient(150deg, rgba(10, 32, 26, 0.96) 0%, rgba(5, 15, 13, 0.98) 100%) !important;
+      border: 1.5px solid rgba(253, 224, 71, 0.45) !important;
+      border-top: 2.5px solid #dc2626 !important;
       border-radius: 24px !important;
       padding: 34px 28px !important;
-      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(255, 122, 0, 0.15) !important;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(16, 185, 129, 0.16) !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
@@ -1053,7 +980,7 @@
       right: -50px;
       width: 140px;
       height: 140px;
-      background: radial-gradient(circle, rgba(255, 122, 0, 0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.16) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -1073,9 +1000,9 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #ffbe0b;
-      background: rgba(255, 122, 0, 0.15);
-      border: 1px solid rgba(255, 190, 11, 0.5);
+      color: #fde047;
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(253, 224, 71, 0.52);
       padding: 4px 12px;
       border-radius: 100px;
       margin-bottom: 10px;
@@ -1110,14 +1037,14 @@
       padding: 12px 14px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.18);
       transition: all 0.25s ease;
       box-sizing: border-box;
     }
 
     .contact-info-item:hover {
-      background: rgba(255, 122, 0, 0.08);
-      border-color: rgba(255, 170, 0, 0.35);
+      background: rgba(220, 38, 38, 0.10);
+      border-color: rgba(253, 224, 71, 0.42);
       transform: translateX(4px);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
@@ -1127,14 +1054,14 @@
       height: 44px;
       min-width: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(255, 122, 0, 0.22) 0%, rgba(157, 78, 221, 0.32) 100%) !important;
-      border: 1.5px solid rgba(255, 170, 0, 0.55) !important;
-      color: #ffbe0b !important;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22) 0%, rgba(16, 185, 129, 0.28) 100%) !important;
+      border: 1.5px solid rgba(253, 224, 71, 0.55) !important;
+      color: #fde047 !important;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.1rem;
-      box-shadow: 0 4px 14px rgba(255, 122, 0, 0.3) !important;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.28) !important;
       flex-shrink: 0;
     }
 
@@ -1148,7 +1075,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #ffbe0b;
+      color: #fde047;
       margin: 0 0 3px;
       line-height: 1.2;
     }
@@ -1165,8 +1092,8 @@
     }
 
     .contact-item-text a:hover {
-      color: #00e5ff !important;
-      text-shadow: 0 0 10px rgba(0, 229, 255, 0.6) !important;
+      color: #34d399 !important;
+      text-shadow: 0 0 10px rgba(52, 211, 153, 0.6) !important;
     }
 
     .contact-social-wrap {
@@ -1181,7 +1108,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #ffd166;
+      color: #fef08a;
       margin-bottom: 10px;
     }
 
@@ -1197,8 +1124,8 @@
       height: 42px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 170, 0, 0.35);
-      color: #ffbe0b;
+      border: 1px solid rgba(253, 224, 71, 0.38);
+      color: #fde047;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1277,24 +1204,20 @@
     }
   </style>
 </head>
-<body class="halloween-active">
+<body class="christmas-active">
   <!-- High-Tech Kinetic Background (Bouncing Digital Node & Cyber Synapse Matrix) -->
   <canvas id="tech-canvas" class="tech-canvas" aria-hidden="true"></canvas>
 
-  <!-- ===== HALLOWEEN CORNER IMAGES (PERMANENT IN DOM) ===== -->
-  <img src="assets/hw_corner_web_left.svg" alt="Halloween Spiderweb Left" class="hw-web-corner hw-web-left" aria-hidden="true" />
-  <img src="assets/hw_corner_web_right.svg" alt="Halloween Spiderweb Right" class="hw-web-corner hw-web-right" aria-hidden="true" />
-  <img src="assets/hw_corner_pumpkin_patch.svg" alt="Halloween Pumpkin Patch" class="hw-corner-pumpkins" aria-hidden="true" />
+  <!-- ===== CHRISTMAS CORNER DECORATIONS (PERMANENT IN DOM) ===== -->
+  <img src="assets/xmas_corner_holly_left.svg" alt="Christmas Holly Garland Left" class="xmas-garland-corner xmas-garland-left" aria-hidden="true" />
+  <img src="assets/xmas_corner_holly_right.svg" alt="Christmas Holly Garland Right" class="xmas-garland-corner xmas-garland-right" aria-hidden="true" />
+  <img src="assets/xmas_corner_gifts.svg" alt="Christmas Tree and Gift Boxes" class="xmas-corner-gifts" aria-hidden="true" />
 
-  <!-- ===== FLYING HALLOWEEN IMAGES ACROSS THE WEBSITE WALL ===== -->
-  <div class="hw-fly-wall" aria-hidden="true">
-    <img src="assets/hw_flying_bat.svg" class="hw-fly-item hw-fly-bat-1" alt="Flying Bat" />
-    <img src="assets/hw_flying_bat.svg" class="hw-fly-item hw-fly-bat-2" alt="Flying Bat" />
-    <img src="assets/hw_flying_bat.svg" class="hw-fly-item hw-fly-bat-3" alt="Flying Bat" />
-    <img src="assets/hw_floating_ghost.svg" class="hw-fly-item hw-fly-ghost-1" alt="Floating Ghost" />
-    <img src="assets/hw_floating_ghost.svg" class="hw-fly-item hw-fly-ghost-2" alt="Floating Ghost" />
-    <img src="assets/hw_flying_witch.svg" class="hw-fly-item hw-fly-witch" alt="Flying Witch" />
-    <img src="assets/hw_floating_pumpkin.svg" class="hw-fly-item hw-fly-pumpkin-wisp" alt="Floating Pumpkin Wisp" />
+  <!-- ===== CHRISTMAS SKY AMBIANCE (SANTA SLEIGH & SNOWFLAKES) ===== -->
+  <div class="xmas-sky-wall" aria-hidden="true">
+    <img src="assets/xmas_sleigh.svg" class="xmas-fly-item xmas-fly-sleigh" alt="Santa Sleigh" />
+    <img src="assets/xmas_snowflake.svg" class="xmas-fly-item xmas-drift-flake-1" alt="Snowflake" />
+    <img src="assets/xmas_snowflake.svg" class="xmas-fly-item xmas-drift-flake-2" alt="Snowflake" />
   </div>
 
   <!-- ===== PRELOADER ===== -->
@@ -1308,7 +1231,7 @@
         <div class="preloader-glow"></div>
         <img src="assets/logo1.png" alt="Axentra Tech" />
       </div>
-      <p class="preloader-tagline">🎃 Spooky Season • Custom Software Development</p>
+      <p class="preloader-tagline">🎄 Merry Christmas • Custom Software Development</p>
       <div class="preloader-bar">
         <span></span>
       </div>
@@ -1316,20 +1239,20 @@
     </div>
   </div>
 
-  <!-- ===== NAVIGATION (WITH SEAMLESS TOP HALLOWEEN BANNER) ===== -->
+  <!-- ===== NAVIGATION (WITH SEAMLESS TOP CHRISTMAS BANNER) ===== -->
   <header id="navbar" role="banner">
     <!-- Seamless Festive Announcement Strip (Ultra-Slim 28px Single-Line Bar) -->
-    <aside class="hw-announcement-bar" role="banner" aria-label="Halloween Celebration">
-      <div class="hw-announcement-inner">
-        <span class="hw-announcement-badge"><i class="fas fa-ghost"></i> 50% OFF</span>
-        <span class="hw-announcement-text">
-          <span class="hw-text-desktop">🎃 <strong>Halloween Deal:</strong> Websites from <strong>8,000 LKR</strong> (Free Hosting, Domain, UI/UX &amp; SEO)</span>
-          <span class="hw-text-mobile">🎃 <strong>50% OFF:</strong> Web from <strong>8,000 LKR</strong></span>
+    <aside class="xmas-announcement-bar" role="banner" aria-label="Christmas Celebration">
+      <div class="xmas-announcement-inner">
+        <span class="xmas-announcement-badge"><i class="fas fa-snowflake"></i> 50% OFF</span>
+        <span class="xmas-announcement-text">
+          <span class="xmas-text-desktop">🎄 <strong>Christmas Deal:</strong> Websites from <strong>8,000 LKR</strong> (Free Hosting, Domain, UI/UX &amp; SEO)</span>
+          <span class="xmas-text-mobile">🎄 <strong>50% OFF:</strong> Web from <strong>8,000 LKR</strong></span>
         </span>
-        <a href="#halloween-offer" class="hw-announcement-btn open-halloween-modal"><i class="fas fa-gift"></i> <span>Claim</span><span class="hw-btn-extra"> 50% OFF</span></a>
-        <button class="hw-theme-toggle" id="hwThemeToggle" title="Toggle Halloween Mode" aria-label="Toggle Halloween Theme">
-          <span class="hw-toggle-icon">🎃</span>
-          <span>Theme: <strong id="hwToggleStatus">ON</strong></span>
+        <a href="#christmas-offer" class="xmas-announcement-btn open-christmas-modal"><i class="fas fa-gift"></i> <span>Claim</span><span class="xmas-btn-extra"> 50% OFF</span></a>
+        <button class="xmas-theme-toggle" id="xmasThemeToggle" title="Toggle Christmas Mode" aria-label="Toggle Christmas Theme">
+          <span class="xmas-toggle-icon">🎄</span>
+          <span>Theme: <strong id="xmasToggleStatus">ON</strong></span>
         </button>
       </div>
     </aside>
@@ -1471,21 +1394,21 @@
       <!-- Full-Bleed Background Slides Track -->
       <div class="hero-slider-container" id="showcaseSlider" role="region" aria-roledescription="carousel" aria-label="Axentra Software Showcase">
 
-        <!-- Slide 1: Halloween Special Edition (High-Tech Spooky Showcase) -->
-        <div class="hero-slide active slide-halloween" role="group" aria-roledescription="slide" aria-label="1 of 4: Halloween Festive Tech Specials">
-          <div class="hero-slide-bg" style="background-image: url('assets/halloween_hero_banner.jpg');"></div>
-          <div class="hero-slide-overlay" style="background: radial-gradient(circle at center, rgba(16, 6, 28, 0.55) 0%, rgba(6, 2, 14, 0.88) 100%);"></div>
+        <!-- Slide 1: Christmas Special Edition (Festive Holiday Showcase) -->
+        <div class="hero-slide active slide-christmas" role="group" aria-roledescription="slide" aria-label="1 of 4: Christmas Festive Tech Specials">
+          <div class="hero-slide-bg" style="background-image: url('assets/christmas_hero_banner.jpg'), url('assets/christmas_hero_banner.svg');"></div>
+          <div class="hero-slide-overlay" style="background: radial-gradient(circle at center, rgba(6, 26, 20, 0.52) 0%, rgba(3, 12, 10, 0.88) 100%);"></div>
           <div class="hero-slide-content-center">
             <h1 class="hero-cinematic-title">
-              Spooktacular Software<br />
-              <span class="gradient-text hero-accent-text hero-accent-halloween">Hauntingly Good Engineering</span>
+              Festive Digital Magic<br />
+              <span class="gradient-text hero-accent-text hero-accent-christmas">Holiday-Ready Software Engineering</span>
             </h1>
             <p class="hero-cinematic-desc">
-              Elevate your business this spooky season with Axentra Tech. Get up to 50% OFF on Business, Commercial &amp; Portfolio Websites with Free Hosting, Free Domain, Modern UI/UX &amp; Basic SEO!
+              Celebrate this Christmas season with Axentra Tech. Get up to 50% OFF on Business, Commercial &amp; Portfolio Websites with Free Hosting, Free Domain, Modern UI/UX &amp; Basic SEO!
             </p>
             <div class="hero-cinematic-actions">
-              <a href="#templates" class="btn btn-cinematic-primary">Explore Halloween Specials <i class="fas fa-arrow-right"></i></a>
-              <a href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20am%20interested%20in%20the%20Halloween%20Special%20Offer." target="_blank" rel="noopener noreferrer" class="btn btn-cinematic-outline">Claim Spooky Deal <i class="fab fa-whatsapp"></i></a>
+              <a href="#templates" class="btn btn-cinematic-primary">Explore Christmas Specials <i class="fas fa-arrow-right"></i></a>
+              <a href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20am%20interested%20in%20the%20Christmas%20Special%20Offer." target="_blank" rel="noopener noreferrer" class="btn btn-cinematic-outline">Claim Holiday Deal <i class="fab fa-whatsapp"></i></a>
             </div>
           </div>
         </div>
@@ -1555,10 +1478,10 @@
           <!-- 4 Quick-Switch Tabs -->
           <div class="hero-tabs-grid" role="tablist" aria-label="Software Capabilities">
             <button class="showcase-tab-btn active" role="tab" aria-selected="true" data-index="0">
-              <span class="tab-icon"><i class="fas fa-ghost"></i></span>
+              <span class="tab-icon"><i class="fas fa-snowflake"></i></span>
               <span class="tab-text">
-                <strong>Halloween Edition</strong>
-                <small>Special Tech Offers</small>
+                <strong>Christmas Edition</strong>
+                <small>Special Holiday Offers</small>
               </span>
               <span class="tab-progress-line"></span>
             </button>
@@ -1604,19 +1527,19 @@
     <!-- ===== MARQUEE STRIP ===== -->
     <div class="marquee-strip" aria-hidden="true">
       <div class="marquee-track">
-        <span>🎃 Spooky Season 2026 Active</span><i class="fas fa-ghost"></i>
-        <span>🦇 Up to 20% OFF Custom Software &amp; Web Apps</span><i class="fas fa-wand-magic-sparkles"></i>
-        <span>👻 Next-Gen Core Banking &amp; Fintech Systems</span><i class="fas fa-bolt"></i>
-        <span>🍬 Ayu Health Suite™ Cloud Clinic &amp; EMR</span><i class="fas fa-heart-pulse"></i>
-        <span>🕷️ 100% Full Source Code Ownership • Zero Royalties</span><i class="fas fa-shield-halved"></i>
-        <span>🧙 High-Converting Ready Business Templates</span><i class="fas fa-star"></i>
+        <span>🎄 Merry Christmas 2026 Season Active</span><i class="fas fa-snowflake"></i>
+        <span>🎁 Up to 50% OFF Websites &amp; Custom Software Deals</span><i class="fas fa-gift"></i>
+        <span>⭐ Next-Gen Core Banking &amp; Fintech Systems</span><i class="fas fa-bolt"></i>
+        <span>❄️ Ayu Health Suite™ Cloud Clinic &amp; EMR</span><i class="fas fa-heart-pulse"></i>
+        <span>🔔 100% Full Source Code Ownership • Zero Royalties</span><i class="fas fa-shield-halved"></i>
+        <span>🎅 High-Converting Ready Business Templates</span><i class="fas fa-star"></i>
         <!-- Duplicate for seamless loop -->
-        <span>🎃 Spooky Season 2026 Active</span><i class="fas fa-ghost"></i>
-        <span>🦇 Up to 20% OFF Custom Software &amp; Web Apps</span><i class="fas fa-wand-magic-sparkles"></i>
-        <span>👻 Next-Gen Core Banking &amp; Fintech Systems</span><i class="fas fa-bolt"></i>
-        <span>🍬 Ayu Health Suite™ Cloud Clinic &amp; EMR</span><i class="fas fa-heart-pulse"></i>
-        <span>🕷️ 100% Full Source Code Ownership • Zero Royalties</span><i class="fas fa-shield-halved"></i>
-        <span>🧙 High-Converting Ready Business Templates</span><i class="fas fa-star"></i>
+        <span>🎄 Merry Christmas 2026 Season Active</span><i class="fas fa-snowflake"></i>
+        <span>🎁 Up to 50% OFF Websites &amp; Custom Software Deals</span><i class="fas fa-gift"></i>
+        <span>⭐ Next-Gen Core Banking &amp; Fintech Systems</span><i class="fas fa-bolt"></i>
+        <span>❄️ Ayu Health Suite™ Cloud Clinic &amp; EMR</span><i class="fas fa-heart-pulse"></i>
+        <span>🔔 100% Full Source Code Ownership • Zero Royalties</span><i class="fas fa-shield-halved"></i>
+        <span>🎅 High-Converting Ready Business Templates</span><i class="fas fa-star"></i>
       </div>
     </div>
 
@@ -1675,7 +1598,7 @@
           </div>
 
           <div class="about-content" data-aos="fade-left">
-            <div class="section-label"><i class="fas fa-ghost"></i> About Axentra Tech • Spooky Season</div>
+            <div class="section-label"><i class="fas fa-snowflake"></i> About Axentra Tech • Christmas Season</div>
             <h2 class="section-title">Building Software That <span class="gradient-text">Transforms</span> Businesses</h2>
             <p class="about-text">
               Axentra Tech is a full-cycle software engineering firm. We bridge the gap between business strategy and technical execution, turning complex operational challenges into secure, scalable digital products.
@@ -1721,7 +1644,7 @@
     <section id="services" class="section services-section" aria-label="Our Services">
       <div class="container">
         <div class="section-header" data-aos="fade-up">
-          <div class="section-label"><i class="fas fa-wand-magic-sparkles"></i> Core Services • Halloween Tech Deals</div>
+          <div class="section-label"><i class="fas fa-gifts"></i> Core Services • Christmas Tech Deals</div>
           <h2 class="section-title">Our Core <span class="gradient-text">Services</span></h2>
           <p class="section-subtitle">From web applications and mobile apps to enterprise platforms and cloud solutions — we deliver software that solves real business problems.</p>
         </div>
@@ -1873,7 +1796,7 @@
     <section id="process" class="section process-section" aria-label="Our Process">
       <div class="container">
         <div class="section-header" data-aos="fade-up">
-          <div class="section-label"><i class="fas fa-hat-wizard"></i> How We Work • Potion &amp; Code</div>
+          <div class="section-label"><i class="fas fa-star"></i> How We Work • Crafted With Care</div>
           <h2 class="section-title">Our <span class="gradient-text">Development Process</span></h2>
           <p class="section-subtitle">A proven methodology that ensures on-time delivery and exceptional quality every time.</p>
         </div>
@@ -1922,7 +1845,7 @@
     <section class="section tech-section" aria-label="Technologies We Use">
       <div class="container">
         <div class="section-header" data-aos="fade-up">
-          <div class="section-label"><i class="fas fa-microchip"></i> High-Tech Spellbook &amp; Stack</div>
+          <div class="section-label"><i class="fas fa-microchip"></i> Modern Engineering Tech Stack</div>
           <h2 class="section-title">Technologies We <span class="gradient-text">Master</span></h2>
         </div>
         <div class="tech-grid" data-aos="fade-up">
@@ -1991,31 +1914,31 @@
         </div>
 
         <div class="templates-grid" data-aos="fade-up">
-          <!-- Featured Template: Halloween Special Event & eCommerce -->
-          <div class="template-card template-card--halloween">
-            <div class="template-preview" data-lightbox="assets/halloween_template_showcase.jpg" data-title="Halloween Festival &amp; Treats eCommerce Template">
-              <img src="assets/halloween_template_showcase.jpg" alt="Halloween Festival and eCommerce Template Sample" loading="lazy" decoding="async" width="400" height="220" />
+          <!-- Featured Template: Christmas Holiday & Festive eCommerce -->
+          <div class="template-card template-card--christmas">
+            <div class="template-preview" data-lightbox="assets/christmas_template_showcase.svg" data-title="Christmas Holiday &amp; Festive eCommerce Template">
+              <img src="assets/christmas_template_showcase.svg" alt="Christmas Holiday and eCommerce Template Sample" loading="lazy" decoding="async" width="400" height="220" />
               <div class="template-overlay">
                 <span class="template-preview-btn"><i class="fas fa-expand"></i> Full Preview</span>
               </div>
             </div>
             <div class="template-info">
               <div class="template-meta">
-                <span class="template-category" style="color: #ffaa00;"><i class="fas fa-ghost"></i> Spooky Season / eCommerce</span>
-                <span class="template-badge" style="background: rgba(255, 122, 0, 0.2); color: #ffaa00; border-color: rgba(255, 122, 0, 0.4);">🎃 Seasonal Special</span>
+                <span class="template-category" style="color: #fde047;"><i class="fas fa-snowflake"></i> Christmas Season / eCommerce</span>
+                <span class="template-badge" style="background: rgba(220, 38, 38, 0.22); color: #fde047; border-color: rgba(253, 224, 71, 0.5);">🎄 Seasonal Special</span>
               </div>
-              <h3>Spooky Fest &amp; Halloween Treats Template</h3>
-              <p>Atmospheric dark luxury layout for Halloween promotions, themed restaurant menus, event ticket bookings, and online spooky treat ordering.</p>
+              <h3>Christmas Festival &amp; Gift Store Template</h3>
+              <p>Luxury dark winter layout for Christmas promotions, festive restaurant menus, holiday gift shops, and seasonal eCommerce with instant WhatsApp ordering.</p>
               <div class="template-tags">
-                <span><i class="fas fa-check"></i> Event Tickets</span>
+                <span><i class="fas fa-gift"></i> Gift Catalog</span>
                 <span><i class="fab fa-whatsapp"></i> WhatsApp Order</span>
-                <span><i class="fas fa-wand-magic-sparkles"></i> Glow UI</span>
+                <span><i class="fas fa-snowflake"></i> Festive UI</span>
               </div>
               <div class="template-actions-row">
-                <button type="button" class="btn btn-outline btn-xs" data-lightbox="assets/halloween_template_showcase.jpg" data-title="Halloween Festival &amp; Treats eCommerce Template">
+                <button type="button" class="btn btn-outline btn-xs" data-lightbox="assets/christmas_template_showcase.svg" data-title="Christmas Holiday &amp; Festive eCommerce Template">
                   <i class="fas fa-eye"></i> Full Preview
                 </button>
-                <a href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20am%20interested%20in%20the%20Halloween%20Special%20Website%20Template." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs" style="background: #ff7a00; border-color: #ff7a00; color: #060b16;">
+                <a href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20am%20interested%20in%20the%20Christmas%20Special%20Website%20Template." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-xs" style="background: linear-gradient(135deg, #dc2626, #f59e0b); border-color: #fde047; color: #ffffff;">
                   <i class="fab fa-whatsapp"></i> Get Website
                 </a>
               </div>
@@ -2227,7 +2150,7 @@
     <section id="portfolio" class="section portfolio-section" aria-label="Engineering Case Studies">
       <div class="container">
         <div class="section-header" data-aos="fade-up">
-          <div class="section-label"><i class="fas fa-wand-magic-sparkles"></i> Proven Case Studies &amp; Systems • Spooky Season</div>
+          <div class="section-label"><i class="fas fa-star"></i> Proven Case Studies &amp; Systems • Holiday Edition</div>
           <h2 class="section-title">Proven <span class="gradient-text">Client Case Studies</span> &amp; Systems</h2>
           <p class="section-subtitle">Discover how Axentra Tech architects mission-critical web platforms, enterprise software, and mobile apps — solving complex operational challenges with measurable business ROI.</p>
         </div>
@@ -2401,7 +2324,7 @@
     <section class="section why-section" aria-label="Why Choose Axentra Tech">
       <div class="container">
         <div class="section-header" data-aos="fade-up">
-          <div class="section-label"><i class="fas fa-shield-halved"></i> Why Choose Us • No Tricks, Just Treats</div>
+          <div class="section-label"><i class="fas fa-shield-halved"></i> Why Choose Us • Holiday Excellence</div>
           <h2 class="section-title">Our <span class="gradient-text">Commitment</span> to You</h2>
           <p class="section-subtitle">We combine technical excellence with a genuine commitment to your success &mdash; every project, every line of code, every deadline.</p>
         </div>
@@ -2607,7 +2530,7 @@
     <section id="contact" class="section contact-section" aria-label="Contact Us">
       <div class="container">
         <div class="section-header" data-aos="fade-up">
-          <div class="section-label">🎃 Spooky Season 20% OFF • Get In Touch</div>
+          <div class="section-label">🎄 Christmas Season 50% OFF • Get In Touch</div>
           <h2 class="section-title">Let's <span class="gradient-text">Start a Conversation</span></h2>
           <p class="section-subtitle">Have a project in mind? We'd love to hear about it. Fill out the form and we'll get back to you within 24 hours.</p>
         </div>
@@ -2687,7 +2610,7 @@
                 <label for="service">Service Interested In</label>
                 <select id="service" name="service">
                   <option value="" disabled selected>Select a service</option>
-                  <option value="Halloween Special Project">🎃 Halloween Special Project (20% Off)</option>
+                  <option value="Christmas Special Project">🎄 Christmas Special Project (Up to 50% Off)</option>
                   <option value="Web Development">Web Development</option>
                   <option value="Mobile App Development">Mobile App Development</option>
                   <option value="E-Commerce Development">E-Commerce Development</option>
@@ -2934,7 +2857,7 @@
           <div class="input-wrap">
             <i class="fas fa-layer-group input-icon"></i>
             <select id="quote-service" name="service">
-              <option value="Halloween Special Offer">🎃 Halloween Special Offer (Up to 20% Off)</option>
+              <option value="Christmas Special Offer">🎄 Christmas Special Offer (Up to 50% Off)</option>
               <option value="Custom Software Development">Custom Software Development</option>
               <option value="Custom Website & Templates">Custom Website &amp; Ready Business Templates</option>
               <option value="Ayu Health Suite (Clinic EMR)">Ayu Health Suite™ (Clinic &amp; EMR Platform)</option>
@@ -2978,86 +2901,86 @@
     </div>
   </div>
 
-  <!-- ===== HALLOWEEN 50% OFF BEST OFFER NOTIFICATION MODAL (LARGE SIMPLE UI/UX) ===== -->
-  <div class="hw-promo-overlay" id="hwPromoModal" role="dialog" aria-modal="true" aria-labelledby="hwPromoTitle" style="display: none;">
-    <div class="hw-promo-card hw-simple-modal">
+  <!-- ===== CHRISTMAS 50% OFF BEST OFFER NOTIFICATION MODAL (LARGE SIMPLE UI/UX) ===== -->
+  <div class="xmas-promo-overlay" id="xmasPromoModal" role="dialog" aria-modal="true" aria-labelledby="xmasPromoTitle" style="display: none;">
+    <div class="xmas-promo-card xmas-simple-modal">
       <!-- Close Button -->
-      <button class="hw-promo-close" id="hwPromoClose" aria-label="Close Halloween Offer Notification">
+      <button class="xmas-promo-close" id="xmasPromoClose" aria-label="Close Christmas Offer Notification">
         <i class="fas fa-xmark"></i>
       </button>
 
       <!-- Proper Showcase Header Image with Gradient Vignette & Festive Tag -->
-      <div class="hw-simple-img-wrap">
-        <img src="assets/halloween_template_showcase.jpg" alt="Halloween Business &amp; Portfolio Website Templates" class="hw-simple-img" width="580" height="230" loading="lazy" decoding="async" />
-        <div class="hw-simple-img-overlay"></div>
-        <div class="hw-simple-discount-badge">
-          <span class="hw-badge-fire">🎃</span>
-          <span>50% OFF HALLOWEEN DEAL</span>
+      <div class="xmas-simple-img-wrap">
+        <img src="assets/christmas_template_showcase.svg" alt="Christmas Business &amp; Portfolio Website Templates" class="xmas-simple-img" width="580" height="225" loading="lazy" decoding="async" />
+        <div class="xmas-simple-img-overlay"></div>
+        <div class="xmas-simple-discount-badge">
+          <span class="xmas-badge-icon">🎄</span>
+          <span>50% OFF CHRISTMAS DEAL</span>
         </div>
       </div>
 
       <!-- Clean, Simple & Spacious Content -->
-      <div class="hw-simple-body">
-        <div class="hw-promo-head-block">
-          <div class="hw-promo-pill-tag">
-            <i class="fas fa-ghost"></i>
-            <span>HALLOWEEN BEST OFFER PACKAGE</span>
+      <div class="xmas-simple-body">
+        <div class="xmas-promo-head-block">
+          <div class="xmas-promo-pill-tag">
+            <i class="fas fa-snowflake"></i>
+            <span>CHRISTMAS BEST OFFER PACKAGE</span>
           </div>
-          <h3 id="hwPromoTitle" class="hw-simple-title">
+          <h3 id="xmasPromoTitle" class="xmas-simple-title">
             Business, Commercial &amp; Portfolio Websites
           </h3>
-          <p class="hw-simple-desc">
-            All-in-one festive package starting at a fraction of standard cost.
+          <p class="xmas-simple-desc">
+            All-in-one holiday package starting at a fraction of standard cost.
           </p>
         </div>
 
         <!-- Prominent 50% OFF & Starting Price Highlight Banner -->
-        <div class="hw-promo-deal-highlight">
+        <div class="xmas-promo-deal-highlight">
           <!-- 50% OFF Showcase -->
-          <div class="hw-deal-badge-box">
-            <span class="hw-deal-percent">50%</span>
-            <span class="hw-deal-off">OFF</span>
-            <span class="hw-deal-limited"><i class="fas fa-bolt"></i> BEST OFFER</span>
+          <div class="xmas-deal-badge-box">
+            <span class="xmas-deal-percent">50%</span>
+            <span class="xmas-deal-off">OFF</span>
+            <span class="xmas-deal-limited"><i class="fas fa-gift"></i> HOLIDAY OFFER</span>
           </div>
 
           <!-- Vertical Glow Divider -->
-          <div class="hw-deal-divider"></div>
+          <div class="xmas-deal-divider"></div>
 
           <!-- Starting Price Showcase -->
-          <div class="hw-deal-price-box">
-            <span class="hw-deal-price-label">Starting From</span>
-            <div class="hw-deal-price-figure">
-              <span class="hw-deal-currency">LKR</span>
-              <span class="hw-deal-amount">8,000</span>
+          <div class="xmas-deal-price-box">
+            <span class="xmas-deal-price-label">Starting From</span>
+            <div class="xmas-deal-price-figure">
+              <span class="xmas-deal-currency">LKR</span>
+              <span class="xmas-deal-amount">8,000</span>
             </div>
-            <span class="hw-deal-upwards">to upwards</span>
+            <span class="xmas-deal-upwards">to upwards</span>
           </div>
         </div>
 
         <!-- 4 Core Perks in Clean Checkmark Pills -->
-        <div class="hw-simple-perks">
-          <div class="hw-perk-pill">
+        <div class="xmas-simple-perks">
+          <div class="xmas-perk-pill">
             <i class="fas fa-circle-check"></i>
             <div>
               <strong>Free Web Hosting</strong>
               <small>1-Year Cloud SSD</small>
             </div>
           </div>
-          <div class="hw-perk-pill">
+          <div class="xmas-perk-pill">
             <i class="fas fa-circle-check"></i>
             <div>
               <strong>Free Domain Name</strong>
               <small>.com / .lk / Custom</small>
             </div>
           </div>
-          <div class="hw-perk-pill">
+          <div class="xmas-perk-pill">
             <i class="fas fa-circle-check"></i>
             <div>
               <strong>Modern UI/UX Design</strong>
               <small>Bespoke &amp; Responsive</small>
             </div>
           </div>
-          <div class="hw-perk-pill">
+          <div class="xmas-perk-pill">
             <i class="fas fa-circle-check"></i>
             <div>
               <strong>Basic SEO Setup</strong>
@@ -3067,12 +2990,12 @@
         </div>
 
         <!-- Large, Focused Action Buttons -->
-        <a href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20want%20to%20claim%20the%20Halloween%2050%25%20OFF%20Web%20Package%20(Business%2C%20Commercial%20%26%20Portfolio)%20starting%20from%208%2C000%20LKR%20upwards%20with%20Free%20Hosting%2C%20Free%20Domain%2C%20Modern%20UI%2FUX%2C%20and%20Basic%20SEO." target="_blank" rel="noopener noreferrer" class="hw-simple-cta-btn">
+        <a href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20want%20to%20claim%20the%20Christmas%2050%25%20OFF%20Web%20Package%20(Business%2C%20Commercial%20%26%20Portfolio)%20starting%20from%208%2C000%20LKR%20upwards%20with%20Free%20Hosting%2C%20Free%20Domain%2C%20Modern%20UI%2FUX%2C%20and%20Basic%20SEO." target="_blank" rel="noopener noreferrer" class="xmas-simple-cta-btn">
           <i class="fab fa-whatsapp"></i>
           <span>Claim 50% OFF (Starting 8,000 LKR) on WhatsApp</span>
         </a>
 
-        <button type="button" class="hw-simple-sub-btn open-quote-modal" id="hwPromoQuoteBtn">
+        <button type="button" class="xmas-simple-sub-btn open-quote-modal" id="xmasPromoQuoteBtn">
           <span>Or request a free project quote</span>
           <i class="fas fa-arrow-right"></i>
         </button>
@@ -3156,11 +3079,11 @@
     <!-- Teaser Prompt Pill -->
     <div class="chatbot-teaser" id="chatbot-teaser">
       <div class="teaser-avatar">
-        <img src="assets/cyber_pumpkin_mascot.jpg" alt="AI Robot Assistant" class="teaser-robot-img" loading="lazy" decoding="async" width="36" height="36" />
+        <img src="assets/christmas_santa_ai_mascot.jpg" onerror="this.onerror=null;this.src='assets/christmas_santa_ai_mascot.svg'" alt="Christmas AI Robot Assistant" class="teaser-robot-img" loading="lazy" decoding="async" width="36" height="36" />
       </div>
       <div class="teaser-content">
-        <span class="teaser-title">🎃 Spooky Deals Active!</span>
-        <span class="teaser-text">Ask our Cyber-Pumpkin AI about 20% off Halloween tech packages!</span>
+        <span class="teaser-title">🎄 Christmas Deals Active!</span>
+        <span class="teaser-text">Ask our Holiday AI about up to 50% OFF Christmas web &amp; software packages!</span>
       </div>
       <button class="teaser-close" id="teaser-close" aria-label="Dismiss chat prompt">&times;</button>
     </div>
@@ -3169,7 +3092,7 @@
     <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open Axentra AI Chatbot" aria-expanded="false">
       <span class="chat-status-dot"></span>
       <div class="toggle-robot-wrap">
-        <img src="assets/cyber_pumpkin_mascot.jpg" alt="AI Robot Assistant" class="toggle-robot-img chat-icon" loading="lazy" decoding="async" width="56" height="56" />
+        <img src="assets/christmas_santa_ai_mascot.jpg" onerror="this.onerror=null;this.src='assets/christmas_santa_ai_mascot.svg'" alt="Christmas AI Robot Assistant" class="toggle-robot-img chat-icon" loading="lazy" decoding="async" width="56" height="56" />
         <span class="toggle-icon close-icon"><i class="fas fa-xmark"></i></span>
       </div>
       <div class="chatbot-shine"></div>
@@ -3182,13 +3105,13 @@
         <div class="chatbot-header-info">
           <div class="chatbot-avatar-wrap">
             <div class="chatbot-avatar">
-              <img src="assets/cyber_pumpkin_mascot.jpg" alt="Axentra Robot Consultant" class="header-robot-img" loading="lazy" decoding="async" width="40" height="40" />
+              <img src="assets/christmas_santa_ai_mascot.jpg" onerror="this.onerror=null;this.src='assets/christmas_santa_ai_mascot.svg'" alt="Axentra Holiday AI Consultant" class="header-robot-img" loading="lazy" decoding="async" width="40" height="40" />
             </div>
             <span class="online-indicator"></span>
           </div>
           <div class="chatbot-title-group">
-            <h3 class="chatbot-name">Axentra Cyber-Pumpkin AI</h3>
-            <span class="chatbot-status">Online • Halloween Specials &amp; Instant Estimation</span>
+            <h3 class="chatbot-name">Axentra Holiday AI</h3>
+            <span class="chatbot-status">Online • Christmas Specials &amp; Instant Estimation</span>
           </div>
         </div>
         <div class="chatbot-header-actions">
@@ -3264,7 +3187,7 @@
   <aside class="mobile-sticky-cta-bar" id="mobileStickyCtaBar" aria-label="Mobile Quick Action Bar">
     <div class="mobile-sticky-cta-inner">
       <a
-        href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20would%20like%20to%20inquire%20about%20your%20Halloween%20special%20discounts."
+        href="https://wa.me/94771757556?text=Hi%20Axentra%20Tech%2C%20I%20would%20like%20to%20inquire%20about%20your%20Christmas%20special%20discounts."
         target="_blank"
         rel="noopener noreferrer"
         class="mobile-sticky-btn btn-sticky-whatsapp"
@@ -3278,8 +3201,8 @@
         class="mobile-sticky-btn btn-sticky-quote open-quote-modal"
         aria-label="Get a Free Quote"
       >
-        <i class="fas fa-paper-plane"></i>
-        <span>Halloween Deals</span>
+        <i class="fas fa-gift"></i>
+        <span>Christmas Deals</span>
       </a>
     </div>
   </aside>
@@ -3294,8 +3217,8 @@
   <!-- EmailJS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
   <!-- Main JS -->
-  <script src="js/main.js?v=5.5" defer></script>
-  <!-- Halloween Festive Interactive JS -->
-  <script src="js/halloween.js?v=5.5" defer></script>
+  <script src="js/main.js?v=6.0" defer></script>
+  <!-- Christmas Festive Interactive JS -->
+  <script src="js/christmas.js?v=6.0" defer></script>
 </body>
 </html>

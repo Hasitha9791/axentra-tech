@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <radialGradient id="xmasBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#051c14"/>
+    </radialGradient>
+    <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="santaRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <filter id="eyeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="60" cy="60" r="60" fill="url(#xmasBg)"/>
+
+  <!-- Soft Fairy Bokeh -->
+  <circle cx="24" cy="30" r="4" fill="#fde047" opacity="0.6"/>
+  <circle cx="98" cy="36" r="3" fill="#ef4444" opacity="0.6"/>
+  <circle cx="22" cy="92" r="3.5" fill="#38bdf8" opacity="0.5"/>
+  <circle cx="100" cy="88" r="4" fill="#fde047" opacity="0.55"/>
+
+  <!-- Festive Scarf & Shoulders -->
+  <path d="M26,104 C32,86 88,86 94,104 L94,116 L26,116 Z" fill="#0f766e"/>
+  <rect x="34" y="84" width="52" height="12" rx="6" fill="url(#santaRed)"/>
+  <rect x="44" y="84" width="8" height="12" fill="#fde047"/>
+  <rect x="68" y="84" width="8" height="12" fill="#fde047"/>
+  <path d="M68,94 L78,112 L66,114 L60,96 Z" fill="#dc2626"/>
+
+  <!-- Robot Head -->
+  <rect x="28" y="38" width="64" height="48" rx="20" fill="url(#botBody)" stroke="#e2e8f0" stroke-width="2"/>
+  <!-- Side Ear Pods -->
+  <rect x="20" y="52" width="9" height="20" rx="4.5" fill="#dc2626" stroke="#fde047" stroke-width="1.5"/>
+  <rect x="91" y="52" width="9" height="20" rx="4.5" fill="#dc2626" stroke="#fde047" stroke-width="1.5"/>
+
+  <!-- Glowing Visor Face -->
+  <rect x="36" y="47" width="48" height="28" rx="12" fill="#061614" stroke="#10b981" stroke-width="1.5"/>
+  <!-- Happy Glowing Eyes -->
+  <circle cx="49" cy="59" r="5.2" fill="#38bdf8" filter="url(#eyeGlow)"/>
+  <circle cx="71" cy="59" r="5.2" fill="#38bdf8" filter="url(#eyeGlow)"/>
+  <circle cx="47.5" cy="57.5" r="1.8" fill="#ffffff"/>
+  <circle cx="69.5" cy="57.5" r="1.8" fill="#ffffff"/>
+  <!-- Cute Smile -->
+  <path d="M54,67 Q60,72 66,67" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" fill="none" filter="url(#eyeGlow)"/>
+
+  <!-- Plush Santa Hat -->
+  <path d="M30,42 C34,14 68,8 88,28 C94,34 96,42 92,45 C86,38 80,34 72,38 Z" fill="url(#santaRed)" stroke="#fca5a5" stroke-width="1"/>
+  <!-- White Fluffy Trim -->
+  <rect x="26" y="35" width="68" height="11" rx="5.5" fill="#ffffff"/>
+  <!-- Pom-Pom & Bell -->
+  <circle cx="94" cy="42" r="7" fill="#ffffff"/>
+  <circle cx="94" cy="42" r="3" fill="#fde047"/>
+</svg>
