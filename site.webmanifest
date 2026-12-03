@@ -1,11 +1,11 @@
 {
-  "name": "Axentra Tech",
-  "short_name": "AxentraTech",
+  "name": "Axentra Tech Software Solution",
+  "short_name": "Axentra Tech",
   "description": "Professional website development and mobile app development for businesses.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#070d1a",
-  "theme_color": "#0fbf7b",
+  "background_color": "#ffffff",
+  "theme_color": "#059669",
   "icons": [
     {
       "src": "assets/favicon-192.png",

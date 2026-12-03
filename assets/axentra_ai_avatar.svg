@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="axBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="axGloss" x1="20" y1="10" x2="90" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="axBubble" x1="26" y1="30" x2="90" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="axSpark" x1="76" y1="22" x2="98" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Executive Gradient Emblem Base -->
+  <circle cx="60" cy="60" r="60" fill="url(#axBg)"/>
+  <circle cx="60" cy="60" r="56" fill="url(#axGloss)"/>
+  <circle cx="60" cy="60" r="54" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Sleek Professional Chat Bubble -->
+  <path
+    d="M36 37H76C84.284 37 91 43.716 91 52V66C91 74.284 84.284 81 76 81H51.5L36.8 91.6C35.1 92.8 32.8 91.6 32.8 89.5V80.6C27.9 78.7 25 73.9 25 68V52C25 43.716 29.716 37 36 37Z"
+    fill="url(#axBubble)"
+  />
+
+  <!-- Crisp Executive Message Lines Inside Bubble -->
+  <rect x="38" y="51" width="36" height="5.5" rx="2.75" fill="#059669"/>
+  <rect x="38" y="62.5" width="24" height="5.5" rx="2.75" fill="#0284c7" fill-opacity="0.85"/>
+
+  <!-- Subtle AI Assistant 4-Point Spark Accent -->
+  <path
+    d="M87 22L89.6 29.4L97 32L89.6 34.6L87 42L84.4 34.6L77 32L84.4 29.4L87 22Z"
+    fill="url(#axSpark)"
+  />
+</svg>

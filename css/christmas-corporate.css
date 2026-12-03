@@ -1,0 +1,410 @@
+/* ==========================================================================
+   AXENTRA TECH — EXECUTIVE CORPORATE CHRISTMAS & WINTER HOLIDAY THEME
+   Pure Luxury Christmas Graphics (Pine Branches, Minimalist Trees, Hanging
+   Baubles, Golden Stars & Crystal Snowflakes) — Ping-Pong Balls Removed
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DISABLE PING-PONG NODE MATRIX & LAYER PURE CHRISTMAS CANVAS CLEANLY
+   -------------------------------------------------------------------------- */
+body.corporate-light.christmas-corporate .tech-canvas,
+body.corporate-light.christmas-corporate #tech-canvas {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Layer Christmas animated canvas cleanly behind section cards/text (z-index: 2)
+   and above section backgrounds (z-index: 0), so cards stay 100% crisp */
+body.corporate-light.christmas-corporate .snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.95;
+  transition: opacity 0.4s ease;
+}
+
+body.corporate-light.christmas-corporate .snow-canvas.is-paused {
+  opacity: 0;
+}
+
+/* Keep navbar, modals, chat assistant, and floating social dock above all */
+body.corporate-light.christmas-corporate #navbar {
+  z-index: 1000 !important;
+}
+
+body.corporate-light.christmas-corporate .social-side-dock {
+  z-index: 990 !important;
+}
+
+body.corporate-light.christmas-corporate .back-to-top,
+body.corporate-light.christmas-corporate .cookie-consent-card,
+body.corporate-light.christmas-corporate .mobile-sticky-cta-bar {
+  z-index: 998 !important;
+}
+
+body.corporate-light.christmas-corporate .chatbot-container {
+  z-index: 1060 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. REFINED FESTIVE NAVBAR HAIRLINE (PINE • CHAMPAGNE GOLD • CRIMSON)
+   -------------------------------------------------------------------------- */
+body.corporate-light.christmas-corporate #navbar {
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+body.corporate-light.christmas-corporate #navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    #047857 0%,
+    #10b981 22%,
+    #d4a017 48%,
+    #b91c1c 74%,
+    #047857 100%
+  );
+  background-size: 200% 100%;
+  animation: xmasHairlineShimmer 12s linear infinite;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+@keyframes xmasHairlineShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* --------------------------------------------------------------------------
+   3. EXECUTIVE CHRISTMAS VECTOR BACKGROUND GRAPHICS PER SECTION
+   (Pine Branches, Hanging Ornaments, Minimalist Evergreen Trees & Snowflakes)
+   -------------------------------------------------------------------------- */
+
+/* ABOUT: Elegant Top-Right Hanging Ornaments & Pine Sprig + Bottom-Left Snowflake */
+body.corporate-light.christmas-corporate .about-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260' fill='none'%3E%3Cpath d='M320 0C270 18 228 42 184 54' stroke='%23047857' stroke-opacity='0.24' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M295 10L280 34M275 18L258 44M250 28L236 52M224 38L212 60M285 16L308 32M260 26L284 44M236 36L258 56' stroke='%23059669' stroke-opacity='0.22' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='264' y1='25' x2='264' y2='106' stroke='%23d4a017' stroke-opacity='0.45' stroke-width='1.4'/%3E%3Crect x='259' y='104' width='10' height='6' rx='2' fill='%23d4a017' fill-opacity='0.55'/%3E%3Ccircle cx='264' cy='128' r='19' fill='%23b91c1c' fill-opacity='0.14' stroke='%23b91c1c' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Cpath d='M254 128h20M264 118v20' stroke='%23d4a017' stroke-opacity='0.38' stroke-width='1.2'/%3E%3Cline x1='212' y1='44' x2='212' y2='148' stroke='%23d4a017' stroke-opacity='0.42' stroke-width='1.4'/%3E%3Crect x='208' y='146' width='8' height='5' rx='2' fill='%23d4a017' fill-opacity='0.52'/%3E%3Ccircle cx='212' cy='165' r='15' fill='%23059669' fill-opacity='0.14' stroke='%23059669' stroke-opacity='0.32' stroke-width='1.5'/%3E%3Ccircle cx='294' cy='58' r='4' fill='%23b91c1c' fill-opacity='0.28'/%3E%3Ccircle cx='303' cy='62' r='3.5' fill='%23b91c1c' fill-opacity='0.24'/%3E%3Ccircle cx='298' cy='68' r='3.5' fill='%23b91c1c' fill-opacity='0.22'/%3E%3Cpath d='M168 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z' fill='%23d4a017' fill-opacity='0.34'/%3E%3C/svg%3E") right top / 320px 260px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cg stroke='%23059669' stroke-opacity='0.11' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M110 24v172M24 110h172M49 49l122 122M171 49L49 171'/%3E%3Cpath d='M96 42l14 14 14-14M96 178l14-14 14 14M42 96l14 14-14 14M178 96l-14 14 14 14'/%3E%3Ccircle cx='110' cy='110' r='18'/%3E%3C/g%3E%3C/svg%3E") left -45px bottom -35px / 220px 220px no-repeat,
+    radial-gradient(circle at 8% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 36%),
+    radial-gradient(circle at 92% 85%, rgba(212, 160, 23, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%) !important;
+}
+
+/* SERVICES: Crisp Winter Evergreen Pine Trees Silhouette Horizon + Frosted Stars */
+body.corporate-light.christmas-corporate .services-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='190' viewBox='0 0 360 190' fill='none'%3E%3Cpath d='M52 190V162M52 74L22 130H82L52 74ZM52 106L16 164H88L52 106Z' fill='%23059669' fill-opacity='0.10' stroke='%23047857' stroke-opacity='0.20' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M118 190V168M118 102L94 146H142L118 102ZM118 128L88 170H148L118 128Z' fill='%230284c7' fill-opacity='0.09' stroke='%230284c7' stroke-opacity='0.18' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M52 58l2.5 6.5 6.5 2.5-6.5 2.5L52 76l-2.5-6.5L43 67l6.5-2.5L52 58z' fill='%23d4a017' fill-opacity='0.45'/%3E%3C/svg%3E") left bottom / 360px 190px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='190' viewBox='0 0 340 190' fill='none'%3E%3Cpath d='M286 190V160M286 68L254 128H318L286 68ZM286 102L248 164H324L286 102Z' fill='%23059669' fill-opacity='0.10' stroke='%23047857' stroke-opacity='0.20' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M224 190V170M224 112L202 150H246L224 112ZM224 134L198 172H250L224 134Z' fill='%230284c7' fill-opacity='0.09' stroke='%230284c7' stroke-opacity='0.18' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M286 52l2.5 6.5 6.5 2.5-6.5 2.5L286 70l-2.5-6.5-6.5-2.5 6.5-2.5L286 52z' fill='%23d4a017' fill-opacity='0.45'/%3E%3C/svg%3E") right bottom / 340px 190px no-repeat,
+    radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 40%),
+    radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.09) 0%, transparent 38%),
+    linear-gradient(180deg, #eef6ff 0%, #f4f9ff 100%) !important;
+}
+
+/* PROCESS: Delicate Dual Corner Crystal Snowflakes + Golden Star Accent */
+body.corporate-light.christmas-corporate .process-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cg stroke='%230284c7' stroke-opacity='0.11' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M120 26v188M26 120h188M54 54l132 132M186 54L54 186'/%3E%3Cpath d='M104 46l16 16 16-16M104 194l16-16 16 16M46 104l16 16-16 16M194 104l-16 16 16 16'/%3E%3Ccircle cx='120' cy='120' r='20'/%3E%3C/g%3E%3C/svg%3E") right -40px top -20px / 240px 240px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' fill='none'%3E%3Cpath d='M44 136l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z' fill='%23d4a017' fill-opacity='0.28'/%3E%3Cpath d='M92 98l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5 2.5-7z' fill='%23059669' fill-opacity='0.24'/%3E%3Ccircle cx='72' cy='158' r='5' fill='%23b91c1c' fill-opacity='0.18'/%3E%3C/svg%3E") left bottom / 200px 200px no-repeat,
+    radial-gradient(circle at 90% 15%, rgba(212, 160, 23, 0.08) 0%, transparent 36%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+
+/* TECHNOLOGIES: Frosted Winter Geometric Constellation & Pine Mist */
+body.corporate-light.christmas-corporate .tech-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220' fill='none'%3E%3Cg stroke='%230284c7' stroke-opacity='0.12' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M84 30v120M24 90h120M42 48l84 84M126 48l-84 84'/%3E%3Ccircle cx='84' cy='90' r='14'/%3E%3C/g%3E%3Cpath d='M174 54l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z' fill='%23d4a017' fill-opacity='0.34'/%3E%3C/svg%3E") left top / 260px 220px no-repeat,
+    radial-gradient(circle at 85% 25%, rgba(2, 132, 199, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 15% 80%, rgba(5, 150, 105, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #eef3fc 0%, #f3f7fd 100%) !important;
+}
+
+/* TEMPLATES: Festive Pine Garland & Red/Gold Ornaments Top Corners */
+body.corporate-light.christmas-corporate .templates-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='240' viewBox='0 0 320 240' fill='none'%3E%3Cpath d='M0 0C52 20 96 42 142 54' stroke='%23047857' stroke-opacity='0.24' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M28 12L44 36M54 22L70 46M82 32L96 56M108 42L120 62' stroke='%23059669' stroke-opacity='0.22' stroke-width='1.8' stroke-linecap='round'/%3E%3Cline x1='66' y1='27' x2='66' y2='106' stroke='%23d4a017' stroke-opacity='0.44' stroke-width='1.4'/%3E%3Ccircle cx='66' cy='124' r='17' fill='%23b91c1c' fill-opacity='0.14' stroke='%23b91c1c' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Cline x1='116' y1='45' x2='116' y2='132' stroke='%23d4a017' stroke-opacity='0.40' stroke-width='1.3'/%3E%3Ccircle cx='116' cy='148' r='14' fill='%23d4a017' fill-opacity='0.15' stroke='%23d4a017' stroke-opacity='0.38' stroke-width='1.5'/%3E%3C/svg%3E") left top / 320px 240px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220' fill='none'%3E%3Cg stroke='%23059669' stroke-opacity='0.12' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M160 32v140M90 102h140M110 52l100 100M210 52l-100 100'/%3E%3Ccircle cx='160' cy='102' r='16'/%3E%3C/g%3E%3C/svg%3E") right bottom / 260px 220px no-repeat,
+    radial-gradient(circle at 90% 15%, rgba(185, 28, 28, 0.05) 0%, transparent 36%),
+    linear-gradient(180deg, #effaf5 0%, #f7fdf9 100%) !important;
+}
+
+/* PORTFOLIO: Crisp Architectural White + Subtle Holiday Star & Snowflake Accent */
+body.corporate-light.christmas-corporate .portfolio-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cg stroke='%23059669' stroke-opacity='0.10' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M110 24v172M24 110h172M49 49l122 122M171 49L49 171'/%3E%3Ccircle cx='110' cy='110' r='16'/%3E%3C/g%3E%3C/svg%3E") left -30px top 20px / 220px 220px no-repeat,
+    radial-gradient(circle at 92% 80%, rgba(212, 160, 23, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+
+/* TESTIMONIALS & GOOGLE REVIEWS: Hanging Gold Stars & Winter Pine Trees */
+body.corporate-light.christmas-corporate .testimonials-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='200' viewBox='0 0 280 200' fill='none'%3E%3Cline x1='60' y1='0' x2='60' y2='74' stroke='%23d4a017' stroke-opacity='0.38' stroke-width='1.3'/%3E%3Cpath d='M60 72l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10z' fill='%23d4a017' fill-opacity='0.34'/%3E%3Cline x1='116' y1='0' x2='116' y2='108' stroke='%23059669' stroke-opacity='0.30' stroke-width='1.3'/%3E%3Ccircle cx='116' cy='124' r='14' fill='%23059669' fill-opacity='0.12' stroke='%23059669' stroke-opacity='0.30' stroke-width='1.4'/%3E%3C/svg%3E") left top / 280px 200px no-repeat,
+    radial-gradient(circle at 85% 75%, rgba(212, 160, 23, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #f0f7ff 0%, #f7fbff 100%) !important;
+}
+
+body.corporate-light.christmas-corporate .greviews-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180' viewBox='0 0 300 180' fill='none'%3E%3Cpath d='M244 180V154M244 68L214 124H274L244 68ZM244 98L208 158H280L244 98Z' fill='%23059669' fill-opacity='0.09' stroke='%23047857' stroke-opacity='0.18' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M244 52l2.5 6.5 6.5 2.5-6.5 2.5L244 70l-2.5-6.5-6.5-2.5 6.5-2.5L244 52z' fill='%23fbbc05' fill-opacity='0.52'/%3E%3C/svg%3E") right bottom / 300px 180px no-repeat,
+    radial-gradient(circle at 88% 18%, rgba(251, 188, 5, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 12% 84%, rgba(56, 189, 248, 0.10) 0%, transparent 38%),
+    linear-gradient(180deg, #f0f7ff 0%, #f7fbff 100%) !important;
+}
+
+/* WHY CHOOSE US, TEAM & CONTACT: Cohesive Pine, Snowflake & Gold Ornament Framing */
+body.corporate-light.christmas-corporate .why-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cg stroke='%23059669' stroke-opacity='0.11' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M110 24v172M24 110h172M49 49l122 122M171 49L49 171'/%3E%3Ccircle cx='110' cy='110' r='16'/%3E%3C/g%3E%3C/svg%3E") right -35px top -25px / 220px 220px no-repeat,
+    linear-gradient(180deg, #f1fbf7 0%, #f7fcfa 100%) !important;
+}
+
+body.corporate-light.christmas-corporate .team-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180' viewBox='0 0 320 180' fill='none'%3E%3Cpath d='M62 180V154M62 68L32 124H92L62 68ZM62 98L26 158H98L62 98Z' fill='%23059669' fill-opacity='0.09' stroke='%23047857' stroke-opacity='0.18' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M62 52l2.5 6.5 6.5 2.5-6.5 2.5L62 70l-2.5-6.5L53 61l6.5-2.5L62 52z' fill='%23d4a017' fill-opacity='0.42'/%3E%3C/svg%3E") left bottom / 320px 180px no-repeat,
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.09) 0%, transparent 38%),
+    linear-gradient(180deg, #eef3fb 0%, #f5f8fd 100%) !important;
+}
+
+body.corporate-light.christmas-corporate .contact-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='240' viewBox='0 0 300 240' fill='none'%3E%3Cpath d='M300 0C252 18 214 38 172 48' stroke='%23047857' stroke-opacity='0.24' stroke-width='2.4' stroke-linecap='round'/%3E%3Cline x1='248' y1='22' x2='248' y2='96' stroke='%23d4a017' stroke-opacity='0.44' stroke-width='1.4'/%3E%3Ccircle cx='248' cy='114' r='17' fill='%23b91c1c' fill-opacity='0.14' stroke='%23b91c1c' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Cline x1='198' y1='40' x2='198' y2='130' stroke='%23d4a017' stroke-opacity='0.40' stroke-width='1.3'/%3E%3Ccircle cx='198' cy='146' r='14' fill='%23059669' fill-opacity='0.14' stroke='%23059669' stroke-opacity='0.32' stroke-width='1.5'/%3E%3C/svg%3E") right top / 300px 240px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cg stroke='%230284c7' stroke-opacity='0.12' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M110 24v172M24 110h172M49 49l122 122M171 49L49 171'/%3E%3Ccircle cx='110' cy='110' r='16'/%3E%3C/g%3E%3C/svg%3E") left -35px bottom -25px / 220px 220px no-repeat,
+    radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.10) 0%, transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(185, 28, 28, 0.05) 0%, transparent 36%),
+    linear-gradient(135deg, #eef6ff 0%, #effaf5 100%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. EXECUTIVE WINTER EVERGREEN CTA BANNER & HOLIDAY FOOTER ACCENT
+   -------------------------------------------------------------------------- */
+body.corporate-light.christmas-corporate .cta-banner {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='180' viewBox='0 0 360 180' fill='none'%3E%3Cpath d='M60 180V154M60 72L32 126H88L60 72ZM60 100L26 158H94L60 100Z' fill='%2310b981' fill-opacity='0.14' stroke='%2334d399' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cpath d='M120 180V160M120 102L98 144H142L120 102ZM120 124L92 164H148L120 124Z' fill='%23d4a017' fill-opacity='0.10' stroke='%23fde047' stroke-opacity='0.20' stroke-width='1.2'/%3E%3C/svg%3E") left bottom / 360px 180px no-repeat,
+    radial-gradient(circle at 18% 25%, rgba(212, 160, 23, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 82% 75%, rgba(16, 185, 129, 0.20) 0%, transparent 44%),
+    linear-gradient(135deg, #0b172a 0%, #063b2f 55%, #0f172a 100%) !important;
+  border-top: 2px solid rgba(212, 160, 23, 0.35);
+  border-bottom: 2px solid rgba(212, 160, 23, 0.35);
+}
+
+body.corporate-light.christmas-corporate .footer {
+  border-top: 3px solid transparent !important;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(212, 160, 23, 0.08) 0%, transparent 35%),
+    linear-gradient(180deg, #0d1729 0%, #091120 100%) !important;
+  position: relative;
+}
+
+body.corporate-light.christmas-corporate .footer::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #059669 0%, #d4a017 35%, #b91c1c 65%, #059669 100%);
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   5. REFINED CHRISTMAS SEASON ACCENTS ON PROMO MODAL & SNOW TOGGLE BUTTON
+   -------------------------------------------------------------------------- */
+body.corporate-light.christmas-corporate .corp-promo-modal {
+  border-top: 4px solid #b91c1c !important;
+  box-shadow:
+    0 28px 70px rgba(15, 23, 42, 0.30),
+    0 0 0 1px rgba(212, 160, 23, 0.25) !important;
+}
+
+body.corporate-light.christmas-corporate .corp-promo-discount-badge {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%) !important;
+  border: 1px solid rgba(254, 240, 138, 0.45);
+  box-shadow: 0 4px 16px rgba(185, 28, 28, 0.42) !important;
+}
+
+body.corporate-light.christmas-corporate .corp-promo-pill-tag {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #b91c1c !important;
+}
+
+body.corporate-light.christmas-corporate .corp-promo-deal-highlight {
+  background: linear-gradient(135deg, #fefce8 0%, #f0fdf4 55%, #fef2f2 100%) !important;
+  border-color: rgba(212, 160, 23, 0.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body.corporate-light.christmas-corporate .corp-deal-divider {
+  background: rgba(180, 130, 15, 0.28) !important;
+}
+
+body.corporate-light.christmas-corporate .corp-deal-limited {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%) !important;
+  color: #fef9c3 !important;
+}
+
+body.corporate-light.christmas-corporate .corp-deal-percent {
+  background: linear-gradient(135deg, #b91c1c 0%, #047857 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Snowfall Toggle Button Active State in Hero Controls */
+body.corporate-light.christmas-corporate #christmasSnowToggle {
+  color: #0284c7 !important;
+}
+
+body.corporate-light.christmas-corporate #christmasSnowToggle:hover {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+body.corporate-light.christmas-corporate #christmasSnowToggle.is-paused {
+  opacity: 0.65;
+  color: #64748b !important;
+}
+
+/* Subtle Holiday Marquee Frost Accent */
+body.corporate-light.christmas-corporate .marquee-strip {
+  background: linear-gradient(90deg, #f0fdf4 0%, #f8fafc 50%, #fefce8 100%) !important;
+  border-top: 1px solid #d1fae5 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+@media (max-width: 768px) {
+  body.corporate-light.christmas-corporate .about-section,
+  body.corporate-light.christmas-corporate .templates-section,
+  body.corporate-light.christmas-corporate .contact-section {
+    background-size: 210px 170px, 150px 150px, auto, auto, auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. PERIODIC FULL-SCREEN FLYING SANTA, REINDEER & MERRY CHRISTMAS BANNER
+   -------------------------------------------------------------------------- */
+.santa-flight-layer {
+  display: none;
+}
+
+body.christmas-corporate .santa-flight-layer {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.christmas-corporate .santa-flight-rig {
+  position: absolute;
+  top: var(--santa-top, 88px);
+  left: 0;
+  width: 410px;
+  max-width: 82vw;
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: santaFullScreenGlide 26s linear 0.9s infinite;
+}
+
+body.christmas-corporate .santa-flight-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: santaGentleFloat 4.6s ease-in-out infinite;
+}
+
+/* Pure Constant-Velocity Horizontal Glide (Zero Jitter, Zero Sharp Turns) */
+@keyframes santaFullScreenGlide {
+  0% {
+    transform: translate3d(-450px, 0, 0);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.98;
+  }
+  55% {
+    opacity: 0.98;
+  }
+  58% {
+    transform: translate3d(calc(100vw + 70px), 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 70px), 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Smooth Sine-Curve Vertical Float (No Shaking or Sub-Pixel SVG Rotation) */
+@keyframes santaGentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Opacity-Only Glow & Sparkle Twinkle (Zero Pixel Shift) */
+body.christmas-corporate .rudolph-nose-glow {
+  animation: rudolphPulse 1.8s ease-in-out infinite;
+}
+
+body.christmas-corporate .santa-sparkle {
+  animation: santaSparkleTwinkle 2.2s ease-in-out infinite;
+}
+body.christmas-corporate .santa-sparkle.s2 { animation-delay: 0.5s; }
+body.christmas-corporate .santa-sparkle.s3 { animation-delay: 1s; }
+body.christmas-corporate .santa-sparkle.s4 { animation-delay: 1.5s; }
+
+@keyframes rudolphPulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes santaSparkleTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  body.christmas-corporate .santa-flight-rig {
+    top: var(--santa-top-mobile, 76px);
+    width: 285px;
+    max-width: 78vw;
+    animation-duration: 21s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.christmas-corporate .santa-flight-layer {
+    display: none !important;
+  }
+}
