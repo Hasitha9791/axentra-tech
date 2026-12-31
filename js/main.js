@@ -108,22 +108,6 @@ function initHamburger() {
     }
   }, { passive: true });
 }
-function initParticles() {
-  const e = document.getElementById("particles");
-  if (!e || window.innerWidth < 768) return;
-  const count = 12;
-  for (let t = 0; t < count; t++) {
-    const t = document.createElement("div");
-    t.classList.add("particle");
-    const n = 100 * Math.random(),
-      o = 2.5 * Math.random() + 1,
-      r = 15 * Math.random(),
-      i = 12 * Math.random() + 8,
-      s = 150 * (Math.random() - 0.5) + "px";
-    ((t.style.cssText = `\n      left: ${n}%;\n      width: ${o}px;\n      height: ${o}px;\n      animation-duration: ${i}s;\n      animation-delay: ${r}s;\n      --drift: ${s};\n    `),
-      e.appendChild(t));
-  }
-}
 function initAOS() {
   const e = document.querySelectorAll("[data-aos]");
   if (!e.length) return;
@@ -174,54 +158,6 @@ function initCounters() {
     { threshold: 0.5 },
   );
   e.forEach((e) => t.observe(e));
-}
-function initTestimonialsSlider() {
-  const e = document.getElementById("testimonials-track"),
-    t = document.getElementById("testimonial-dots"),
-    n = document.getElementById("prev-btn"),
-    o = document.getElementById("next-btn");
-  if (!e) return;
-  const r = e.querySelectorAll(".testimonial-card"),
-    i = r.length;
-  let s = 0,
-    a = null;
-  r.forEach((e, n) => {
-    const o = document.createElement("button");
-    (o.classList.add("dot"),
-      o.setAttribute("aria-label", `Go to testimonial ${n + 1}`),
-      0 === n && o.classList.add("active"),
-      o.addEventListener("click", () => c(n)),
-      t.appendChild(o));
-  });
-  const l = t.querySelectorAll(".dot"),
-    c = (t) => {
-      ((s = (t + i) % i),
-        (e.style.transform = `translateX(-${100 * s}%)`),
-        l.forEach((e, t) => e.classList.toggle("active", t === s)),
-        d());
-    },
-    d = () => {
-      (clearInterval(a), (a = setInterval(() => c(s + 1), 5e3)));
-    };
-  (n && n.addEventListener("click", () => c(s - 1)),
-    o && o.addEventListener("click", () => c(s + 1)));
-  let m = 0;
-  (e.addEventListener(
-    "touchstart",
-    (e) => {
-      m = e.changedTouches[0].clientX;
-    },
-    { passive: !0 },
-  ),
-    e.addEventListener(
-      "touchend",
-      (e) => {
-        const t = m - e.changedTouches[0].clientX;
-        Math.abs(t) > 50 && c(t > 0 ? s + 1 : s - 1);
-      },
-      { passive: !0 },
-    ),
-    d());
 }
 function initPortfolioFilter() {
   const e = document.querySelectorAll(".filter-btn"),
@@ -378,7 +314,7 @@ function initTemplateLightbox() {
         n.textContent = title;
       }
       if (cta) {
-        cta.href = `https://wa.me/94771757556?text=Hi%20Axentra%20Tech%20Software%20Solution%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(title)}%20website%20template.`;
+        cta.href = `https://wa.me/94771757556?text=Hi%20AxentraTech%20Software%20Solutions%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(title)}%20website%20template.`;
         cta.target = "_blank";
         cta.rel = "noopener noreferrer";
         cta.innerHTML = `<i class="fab fa-whatsapp"></i> Get This Website <i class="fas fa-arrow-right"></i>`;
@@ -421,9 +357,19 @@ function initMobileStickyBar() {
   if (!bar) return;
 
   const hero = document.getElementById("home");
-  const getThreshold = () => {
-    return hero ? Math.max(hero.offsetHeight - 180, 280) : 300;
-  };
+  let cachedThreshold = hero ? Math.max(hero.offsetHeight - 180, 280) : 300;
+  let resizeTimer = null;
+
+  window.addEventListener(
+    "resize",
+    () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        cachedThreshold = hero ? Math.max(hero.offsetHeight - 180, 280) : 300;
+      }, 180);
+    },
+    { passive: true }
+  );
 
   let ticking = false;
   window.addEventListener(
@@ -431,8 +377,7 @@ function initMobileStickyBar() {
     () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const threshold = getThreshold();
-          bar.classList.toggle("visible", window.scrollY > threshold);
+          bar.classList.toggle("visible", window.scrollY > cachedThreshold);
           ticking = false;
         });
         ticking = true;
@@ -446,45 +391,44 @@ function initFooterYear() {
   e && (e.textContent = new Date().getFullYear());
 }
 function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      if (this.classList.contains("open-quote-modal")) return;
-      const targetId = this.getAttribute("href");
-      if (!targetId || targetId === "#") return;
-      const targetElem = document.querySelector(targetId);
-      if (!targetElem) return;
+  document.addEventListener("click", function (e) {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor || anchor.classList.contains("open-quote-modal")) return;
+    const targetId = anchor.getAttribute("href");
+    if (!targetId || targetId === "#") return;
+    const targetElem = document.querySelector(targetId);
+    if (!targetElem) return;
 
-      e.preventDefault();
+    e.preventDefault();
 
-      const hamburger = document.getElementById("hamburger");
-      const navLinks = document.getElementById("nav-links");
-      const wasOpen = navLinks && navLinks.classList.contains("open");
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+    const wasOpen = navLinks && navLinks.classList.contains("open");
 
-      if (wasOpen) {
-        navLinks.classList.remove("open");
-        if (hamburger) {
-          hamburger.classList.remove("open");
-          hamburger.setAttribute("aria-expanded", "false");
-        }
-        document.body.classList.remove("nav-open");
-        const navbarElem = document.getElementById("navbar");
-        if (navbarElem) {
-          navbarElem.classList.remove("menu-open");
-        }
-        document.body.style.overflow = "";
+    if (wasOpen) {
+      navLinks.classList.remove("open");
+      if (hamburger) {
+        hamburger.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
       }
+      document.body.classList.remove("nav-open");
+      const navbarElem = document.getElementById("navbar");
+      if (navbarElem) {
+        navbarElem.classList.remove("menu-open");
+      }
+      document.body.style.overflow = "";
+    }
 
-      const delay = wasOpen ? 50 : 0;
-      setTimeout(() => {
-        const navbar = document.getElementById("navbar");
-        const navHeight = navbar ? navbar.offsetHeight : 70;
-        const targetTop = targetElem.getBoundingClientRect().top + window.pageYOffset - (navHeight + 12);
-        window.scrollTo({
-          top: Math.max(0, targetTop),
-          behavior: "smooth"
-        });
-      }, delay);
-    });
+    const delay = wasOpen ? 50 : 0;
+    setTimeout(() => {
+      const navbar = document.getElementById("navbar");
+      const navHeight = navbar ? navbar.offsetHeight : 70;
+      const targetTop = targetElem.getBoundingClientRect().top + window.pageYOffset - (navHeight + 12);
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: "smooth"
+      });
+    }, delay);
   });
 }
 function initActiveNavOnScroll() {
@@ -509,80 +453,6 @@ function initActiveNavOnScroll() {
   sections.forEach((sec) => observer.observe(sec));
 }
 const CASE_STUDIES_DATA = {
-  apexlendcore: {
-    tag: "Fintech & Core Banking • 100% Full Code Sale",
-    status: '<i class="fas fa-code"></i> 100% Full Source Code Sale • CBSL Compliant',
-    title: "Apex LendCore – Next-Generation Core Banking & Loan Management System",
-    subtitle: "Complete Uncompiled Source Code Ownership • C# .NET 8, React, PostgreSQL & Double-Entry GL",
-    liveUrl: "",
-    metrics: [
-      { num: "100%", label: "Source Code Sale" },
-      { num: "CBSL", label: "Compliant Core" },
-      { num: "< 5 Mins", label: "Loan Origination" },
-      { num: "0", label: "Vendor Royalties" }
-    ],
-    challenge: "Commercial Banks, NBFIs, and Microfinance institutions struggle with manual credit scoring, expensive recurring per-user SaaS license fees, lack of core banking source code ownership, CBSL compliance overhead, and risky spreadsheet legacy migrations.",
-    challengeList: [
-      "Expensive SaaS licensing and vendor lock-in preventing financial institutions from owning and customizing their core banking IP.",
-      "Manual loan origination and DSCR credit decisioning leading to weeks of approval bottlenecks.",
-      "High compliance overhead meeting CBSL regulatory guidelines, Microfinance Act laws, and automated CRIB reporting.",
-      "Complex, high-risk data migration when transitioning from legacy Excel sheets to an enterprise core banking ledger."
-    ],
-    solution: "Constructed an enterprise-grade Core Banking platform in C# / .NET 8 (ASP.NET Core Web API) using Clean Architecture and CQRS (MediatR + Dapper) with MS SQL Server / PostgreSQL. We sell the 100% Complete Source Code with full commercial IP transfer, multi-tier maker-checker approval matrices (Four-Eyes Principle), automated Sri Lankan NIC validation, CRIB batch generation, and ClosedXML automated migration engine.",
-    solutionList: [
-      "100% Full Uncompiled Source Code Package provided: C# / .NET 8 Clean Architecture backend, React frontend, database schemas, and deployment scripts.",
-      "High-performance C# / .NET 8 Web API backend with Clean Architecture, Domain-Driven Design (DDD), and CQRS MediatR pipeline.",
-      "Flexible interest calculation engine (Flat Rate, Reducing Balance EMI, Compound, Bullet) with loan restructuring and write-off recovery.",
-      "Integrated Sri Lankan NIC validation (Old 9V/9X and New 12-digit), PEP/Sanctions screening, and automated CRIB reporting.",
-      "Real-time double-entry General Ledger with automated trial balance snapshots, daily interest accruals, and petty cash logs.",
-      "ClosedXML in-memory stream staging pipeline to validate, audit, and migrate legacy Excel/CSV loan portfolios in minutes."
-    ],
-    impact: "Delivers complete source code and operational independence, eliminating recurring software royalties, accelerating loan disbursements, and guaranteeing audit-proof regulatory compliance.",
-    impactList: [
-      "Complete Intellectual Property (IP) ownership with zero recurring per-user or annual SaaS license fees.",
-      "100% regulatory compliance with CBSL standards, Microfinance Act, and IFRS 9 ECL provisioning.",
-      "Loan decisioning and disbursement turnaround reduced from days to under 5 minutes.",
-      "Zero double-entry accounting discrepancies with automated real-time general ledger sync.",
-      "Total deployment freedom: Host on private bare-metal servers or cloud (AWS, Azure, GCP) with zero vendor lock-in."
-    ],
-    tech: [".NET 8", "C#", "ASP.NET Core", "Clean Architecture / CQRS", "MS SQL Server", "PostgreSQL", "MediatR", "Dapper", "EF Core 8", "ClosedXML", "Docker", "React / Next.js"]
-  },
-  apexlendmobile: {
-    tag: "Fintech & Mobile Banking",
-    status: '<i class="fas fa-mobile-screen"></i> Offline-First • Biometric & GPS Field Banking',
-    title: "Apex LendMobile – Offline-First Field Banking & Doorstep Lending App",
-    subtitle: "Biometric & GPS Geo-Fenced Mobile Suite for Rural Microfinance, Kendra Meetings & Thermal Printing",
-    liveUrl: "",
-    metrics: [
-      { num: "100%", label: "Offline-First Sync" },
-      { num: "GPS", label: "Geo-Fenced Audits" },
-      { num: "0", label: "Ghost Collections" },
-      { num: "ESC/POS", label: "Thermal Printing" }
-    ],
-    challenge: "Field officers and recovery agents conducting Kendra center meetings in remote rural areas faced zero cellular reception, paper collection sheets, till reconciliation discrepancies, and lack of physical payment receipts for borrowers.",
-    challengeList: [
-      "Zero cellular reception in rural villages preventing real-time access to active loan schedules.",
-      "Paper-based center collection sheets resulting in end-of-day till imbalances and delayed branch ledger updates.",
-      "Lack of instant physical payment proof for rural borrowers leading to disputes and fraud.",
-      "No geolocation verification to audit whether field officers actually visited customer doorsteps."
-    ],
-    solution: "Engineered Apex LendMobile — an offline-first mobile banking application with encrypted on-device SQLite storage, HMAC packet validation, Bluetooth ESC/POS thermal printing, on-glass signature capture, and GPS geo-fenced meeting verification syncing seamlessly with the Apex LendCore backend.",
-    solutionList: [
-      "100% Offline-First architecture with local encrypted SQLite DB and automated SyncOutbox pipeline to the .NET 8 core backend.",
-      "GPS Geo-fencing & timestamp verification for Kendra center meetings, doorstep collections, and follow-up visit logs.",
-      "Instant Bluetooth ESC/POS portable thermal printer pairing for physical branded receipts and automated SMS notifications.",
-      "Digital KYC document capture (NIC camera scanner, on-glass signature) and daily denomination cash count till reconciliation.",
-      "Hardware device binding (X-Device-UUID) with remote wipe capability for lost or stolen field officer devices."
-    ],
-    impact: "Brings modern core banking directly to rural doorsteps while completely eliminating cash collection fraud and administrative delays.",
-    impactList: [
-      "100% field operational continuity in zero-reception rural areas with automated zero-packet-loss sync.",
-      "Completely eliminated ghost collections with GPS-verified Kendra center roll-calls and instant thermal receipts.",
-      "Automated end-of-day field till balancing with zero branch ledger discrepancies.",
-      "Cross-platform support across Android and iOS with hardware-enforced encryption."
-    ],
-    tech: ["Flutter", "Dart", "Android / iOS", "SQLite (Encrypted)", "HMAC SHA-256", "Bluetooth ESC/POS", "GPS Geolocation", ".NET 8 Sync Gateway", "REST APIs"]
-  },
   ayu: {
     tag: "Healthcare SaaS",
     status: '<i class="fas fa-link"></i> Live in Production',
@@ -602,7 +472,7 @@ const CASE_STUDIES_DATA = {
       "Manual appointment reminders led to high no-show rates (up to 32%).",
       "Disconnected billing tools caused missed consultations and revenue loss."
     ],
-    solution: "Axentra Tech Software Solution built a multi-tenant cloud EMR portal with role-based access control, live queue scheduling, barcode pharmacy batch tracking, and WhatsApp Business API notifications.",
+    solution: "AxentraTech Software Solutions built a multi-tenant cloud EMR portal with role-based access control, live queue scheduling, barcode pharmacy batch tracking, and WhatsApp Business API notifications.",
     solutionList: [
       "Built on a React + Vite frontend with a PostgreSQL backend powered by Supabase and Row-Level Security (RLS).",
       "Digital prescription templates with dosage checks to prevent prescription errors.",
@@ -617,76 +487,6 @@ const CASE_STUDIES_DATA = {
       "Over 10,000 automated patient alerts delivered in production."
     ],
     tech: ["React", "TypeScript", "Vite", "Node.js", "Express", "Supabase (PostgreSQL)", "WhatsApp Business API", "TailwindCSS"]
-  },
-  worktera: {
-    tag: "Enterprise HRMS",
-    status: '<i class="fas fa-mobile-alt"></i> Web + Mobile App',
-    title: "Worktera – Enterprise HRMS & Automated Payroll",
-    subtitle: "End-to-End Workforce Management, Biometric Gateway & Mobile Self-Service",
-    liveUrl: "",
-    metrics: [
-      { num: "85%", label: "Faster Payroll" },
-      { num: "500+", label: "Active Profiles" },
-      { num: "98%", label: "App Adoption" },
-      { num: "100%", label: "Tax Compliance" }
-    ],
-    challenge: "Enterprises and educational institutes with hundreds of staff spent over 5 days every month reconciling CSV attendance dumps from physical fingerprint scanners, calculating complex multi-tier overtime, and sorting paper leave request slips.",
-    challengeList: [
-      "Biometric fingerprint logs had to be manually extracted via USB and manipulated in spreadsheets.",
-      "Complex overtime formulas and tax bracket deductions caused frequent calculation errors.",
-      "Paper-based leave approval chains resulted in lost requests and delayed staffing decisions.",
-      "Employees lacked visibility into remaining leave balances and historical pay slips."
-    ],
-    solution: "Engineered a centralized Clean Architecture web suite in ASP.NET Core paired with a cross-platform Flutter mobile app, featuring automated hardware biometric sync, dynamic formula rule engine, and hierarchical approval workflows.",
-    solutionList: [
-      "Built with ASP.NET Core Web API, MS SQL Server, and an Angular admin portal for microsecond query response.",
-      "Automated edge biometric gateway syncing punch logs via TCP/IP directly to cloud databases in real time.",
-      "Flutter mobile companion app empowering employees to request leaves, view payslips, and check shifts.",
-      "Automated multi-tier payroll engine with one-click bank CSV batch transfers."
-    ],
-    impact: "Drastically accelerated human resource operations and completely eliminated paper-based administrative friction.",
-    impactList: [
-      "Monthly payroll processing cycle slashed by 85% (from 5 business days to 45 minutes).",
-      "Eliminated attendance tampering and buddy-punching with verified biometric gateway verification.",
-      "98% staff adoption on the Flutter mobile app within 3 weeks of release.",
-      "100% audit-proof leave and payroll compliance records."
-    ],
-    tech: ["Angular", "TypeScript", "ASP.NET Core", "C#", "MS SQL Server", "Flutter", "Docker", "JWT Auth"]
-  },
-  omnidesk: {
-    tag: "ITSM & Helpdesk",
-    status: '<i class="fas fa-layer-group"></i> Priority Enterprise Build',
-    title: "OmniDesk – Reactive IT Support & SLA Orchestration Hub",
-    subtitle: "Multi-tier Ticket Lifecycle Management, Real-time WebSockets & SLA Automation",
-    liveUrl: "",
-    metrics: [
-      { num: "60%", label: "Faster Resolution" },
-      { num: "99.4%", label: "SLA Compliance" },
-      { num: "40%", label: "Auto-Routing" },
-      { num: "3x", label: "Agent Output" }
-    ],
-    challenge: "High-growth organizations were losing track of internal IT requests and external client support issues due to scattered email inboxes, untracked Slack messages, and zero visibility into contract SLA deadlines.",
-    challengeList: [
-      "Critical server and application outage tickets sat unassigned for hours in shared mailboxes.",
-      "Contractual SLA response times were breached with no alert system for managers.",
-      "Support engineers lacked centralized history for recurring client system bugs.",
-      "No analytical visibility into ticket volume trends, agent workloads, or customer satisfaction."
-    ],
-    solution: "Constructed a reactive multi-tier helpdesk with WebSocket event dispatching, intelligent category routing algorithms, deadline escalation triggers, and a transparent client portal.",
-    solutionList: [
-      "Built on React + TypeScript with ASP.NET Core and SignalR WebSockets for zero-refresh real-time updates.",
-      "Automated email-to-ticket ingestion microservice with natural language category detection.",
-      "Configurable SLA countdown timers with tiered escalation notifications via email and web push.",
-      "Interactive customer-facing tracking portal for live ticket status and satisfaction ratings."
-    ],
-    impact: "Established a structured, measurable support pipeline that turned customer service into a competitive advantage.",
-    impactList: [
-      "Average ticket turnaround time dropped by 60% across all severity tiers.",
-      "Achieved 99.4% SLA adherence with zero unassigned priority incidents.",
-      "Tripled support agent throughput with automated categorization and canned macro responses.",
-      "Managerial oversight improved with live real-time KPI reporting dashboards."
-    ],
-    tech: ["React", "TypeScript", "ASP.NET Core", "SignalR (WebSockets)", "MS SQL Server", "Chart.js", "Redis"]
   }
 };
 
@@ -843,7 +643,7 @@ function initQuickQuoteModal() {
       const service = form.querySelector("#quote-service")?.value || "Custom Software";
       const details = form.querySelector("#quote-details")?.value.trim() || "";
       const text = encodeURIComponent(
-        `Hi Axentra Tech Software Solution,\n\nI would like to request a quote:\n• Name: ${name}\n• Service: ${service}\n• Project Details: ${details || "Interested in learning more."}`
+        `Hi AxentraTech Software Solutions,\n\nI would like to request a quote:\n• Name: ${name}\n• Service: ${service}\n• Project Details: ${details || "Interested in learning more."}`
       );
       window.open(`https://wa.me/94771757556?text=${text}`, "_blank");
     });
@@ -924,7 +724,7 @@ function initQuickQuoteModal() {
    AXENTRA BUSINESS ASSISTANT (CONVERSATIONAL KNOWLEDGE & GUIDED QUOTES)
    ==================================================================== */
 const AXENTRA_BUSINESS = {
-  name: "Axentra Tech Software Solution",
+  name: "AxentraTech Software Solutions",
   founded: "2024",
   phoneDisplay: "077 175 7556",
   phoneHref: "tel:+94771757556",
@@ -975,16 +775,16 @@ function buildWaLink(message) {
 const ASSISTANT_TOPICS = {
   offer: {
     keywords: [
-      "50%", "50 off", "offer", "promo", "promotion", "discount", "deal", "christmas", "xmas",
-      "season", "starter website", "business website package", "commercial website",
+      "50%", "50 off", "offer", "promo", "promotion", "discount", "deal", "new year", "2027",
+      "happy new year", "season", "starter website", "business website package", "commercial website",
       "portfolio website", "free hosting", "free domain", "package"
     ],
     build: () => ({
       html: `
-        Great news! We are currently running our <strong>This Christmas Season 50% OFF</strong> promotion.
+        Happy New Year 2027! We are currently running our <strong>New Year 2027 50% OFF</strong> promotion.
         <div class="assistant-info-card assistant-info-card--offer">
           <div class="assistant-card-head">
-            <span class="assistant-card-title">This Christmas Season: 50% OFF</span>
+            <span class="assistant-card-title">New Year 2027 Special: 50% OFF</span>
             <span class="assistant-card-badge">50% OFF</span>
           </div>
           <ul class="assistant-list">
@@ -995,13 +795,13 @@ const ASSISTANT_TOPICS = {
             <li><i class="fas fa-circle-check"></i><span><strong>Basic SEO Setup:</strong> Google indexing ready</span></li>
           </ul>
         </div>
-        Would you like to claim this Christmas offer on WhatsApp or see our ready-to-launch templates?
+        Would you like to claim this New Year 2027 offer on WhatsApp or see our ready-to-launch templates?
       `,
       ctas: [
         {
           text: "Claim 50% OFF on WhatsApp",
           href: buildWaLink(
-            "Hi Axentra Tech Software Solution, I would like to claim the Christmas Season 50% OFF offer for Business, Commercial and Portfolio Websites (Free Hosting, Free Domain, Modern UI/UX & Basic SEO)."
+            "Hi AxentraTech Software Solutions, Happy New Year 2027! I would like to claim the New Year 2027 50% OFF offer for Business, Commercial and Portfolio Websites (Free Hosting, Free Domain, Modern UI/UX & Basic SEO)."
           ),
           variant: "wa",
           external: true
@@ -1028,7 +828,7 @@ const ASSISTANT_TOPICS = {
         We provide full-cycle software engineering and complete web launch services in-house:
         <div class="assistant-info-card">
           <div class="assistant-card-head">
-            <span class="assistant-card-title">Axentra Tech Software Solution: 10 Core Services</span>
+            <span class="assistant-card-title">AxentraTech Software Solutions: 10 Core Services</span>
           </div>
           <ul class="assistant-list">
             <li><i class="fas fa-globe"></i><span><strong>Web &amp; E-Commerce Development:</strong> Custom web apps, online stores, payment gateways &amp; CMS</span></li>
@@ -1072,13 +872,13 @@ const ASSISTANT_TOPICS = {
             <li><i class="fas fa-magnifying-glass-chart"></i><span><strong>Basic SEO Setup:</strong> On-page SEO, Google Search Console, sitemap &amp; speed tuning</span></li>
           </ul>
         </div>
-        Note: Our current <strong>This Christmas Season 50% OFF</strong> offer for Business, Commercial &amp; Portfolio Websites already includes Free 1-Year Hosting, Free Domain, and Basic SEO!
+        Note: Our current <strong>New Year 2027 50% OFF</strong> offer for Business, Commercial &amp; Portfolio Websites already includes Free 1-Year Hosting, Free Domain, and Basic SEO!
       `,
       ctas: [
         { text: "Request Setup Quote", action: "open-quote", service: "Web Hosting & Domain", variant: "primary" },
         {
           text: "Ask on WhatsApp",
-          href: buildWaLink("Hi Axentra Tech Software Solution, I'd like details about Web Hosting, Domain, SSL, Business Email, or SEO setup."),
+          href: buildWaLink("Hi AxentraTech Software Solutions, I'd like details about Web Hosting, Domain, SSL, Business Email, or SEO setup."),
           variant: "wa",
           external: true
         }
@@ -1117,7 +917,7 @@ const ASSISTANT_TOPICS = {
         { text: "Preview Templates", href: "#templates", variant: "primary" },
         {
           text: "Order via WhatsApp",
-          href: buildWaLink("Hi Axentra Tech Software Solution, I am interested in launching a website using one of your business templates."),
+          href: buildWaLink("Hi AxentraTech Software Solutions, I am interested in launching a website using one of your business templates."),
           variant: "wa",
           external: true
         }
@@ -1142,7 +942,7 @@ const ASSISTANT_TOPICS = {
             <span class="assistant-card-title">Current Pricing &amp; Budget Tiers</span>
           </div>
           <ul class="assistant-list">
-            <li><i class="fas fa-tag"></i><span><strong>This Christmas Season (50% OFF):</strong> Business, Commercial &amp; Portfolio Websites (includes Free Hosting, Domain &amp; Basic SEO)</span></li>
+            <li><i class="fas fa-tag"></i><span><strong>New Year 2027 (50% OFF):</strong> Business, Commercial &amp; Portfolio Websites (includes Free Hosting, Domain &amp; Basic SEO)</span></li>
             <li><i class="fas fa-laptop-code"></i><span><strong>Custom Web / E-Commerce:</strong> Typically LKR 50,000 to 150,000+ depending on features</span></li>
             <li><i class="fas fa-mobile-screen"></i><span><strong>Mobile Apps &amp; SaaS Platforms:</strong> Milestone-based sprints (LKR 150,000 to 500,000+)</span></li>
             <li><i class="fas fa-building"></i><span><strong>Enterprise ERP / Clinic EMR / Custom Systems:</strong> Custom fixed-bid or dedicated team (LKR 500,000 to 1M+)</span></li>
@@ -1240,7 +1040,7 @@ const ASSISTANT_TOPICS = {
         Our engineers work across modern, production-proven web, mobile, and enterprise technologies:
         <div class="assistant-info-card">
           <div class="assistant-card-head">
-            <span class="assistant-card-title">Axentra Tech Software Solution Engineering Stack</span>
+            <span class="assistant-card-title">AxentraTech Software Solutions Engineering Stack</span>
           </div>
           <ul class="assistant-list">
             <li><i class="fas fa-code"></i><span><strong>Frontend:</strong> React, TypeScript, Angular, HTML5, CSS3, JavaScript, WordPress</span></li>
@@ -1300,7 +1100,7 @@ const ASSISTANT_TOPICS = {
     ],
     build: () => ({
       html: `
-        <strong>Axentra Tech Software Solution</strong> (founded in 2024 in Pannipitiya, Colombo, Sri Lanka) is a full-cycle software engineering company led by dedicated specialists:
+        <strong>AxentraTech Software Solutions</strong> (founded in 2024 in Pannipitiya, Colombo, Sri Lanka) is a full-cycle software engineering company led by dedicated specialists:
         <div class="assistant-info-card">
           <div class="assistant-card-head">
             <span class="assistant-card-title">Leadership &amp; Engineering Team</span>
@@ -1361,7 +1161,7 @@ const ASSISTANT_TOPICS = {
     ],
     build: () => ({
       html: `
-        Thank you for your interest in joining <strong>Axentra Tech Software Solution</strong>!
+        Thank you for your interest in joining <strong>AxentraTech Software Solutions</strong>!
         <div class="assistant-info-card">
           <div class="assistant-card-head">
             <span class="assistant-card-title">Careers Status</span>
@@ -1375,7 +1175,7 @@ const ASSISTANT_TOPICS = {
       ctas: [
         {
           text: "Email Your CV",
-          href: "mailto:axentrat@gmail.com?subject=Career%20Inquiry%20-%20Axentra%20Tech%20Software%20Solution",
+          href: "mailto:axentrat@gmail.com?subject=Career%20Inquiry%20-%20AxentraTech%20Software%20Solutions",
           variant: "primary"
         },
         { text: "View Careers Section", href: "#careers", variant: "secondary" }
@@ -1397,10 +1197,10 @@ const ASSISTANT_TOPICS = {
       const status = getSriLankaOfficeStatus();
       return {
         html: `
-          Here is how you can reach the <strong>Axentra Tech Software Solution</strong> team directly:
+          Here is how you can reach the <strong>AxentraTech Software Solutions</strong> team directly:
           <div class="assistant-info-card">
             <div class="assistant-card-head">
-              <span class="assistant-card-title">Axentra Tech Software Solution (Colombo Office)</span>
+              <span class="assistant-card-title">AxentraTech Software Solutions (Colombo Office)</span>
               <span class="assistant-card-badge ${status.isOpen ? "assistant-card-badge--open" : "assistant-card-badge--closed"}">
                 ${status.isOpen ? "Open Now" : "Closed Now"}
               </span>
@@ -1417,7 +1217,7 @@ const ASSISTANT_TOPICS = {
         ctas: [
           {
             text: "Chat Live on WhatsApp",
-            href: buildWaLink("Hi Axentra Tech Software Solution, I would like to connect with your team regarding a project."),
+            href: buildWaLink("Hi AxentraTech Software Solutions, I would like to connect with your team regarding a project."),
             variant: "wa",
             external: true
           },
@@ -1630,7 +1430,7 @@ function initChatbot() {
       appendAssistantMessage({
         html: "I'd be happy to prepare a quick project brief &amp; estimate for you!<br><br><strong>Step 1 of 3:</strong> What are you looking to build?",
         choices: [
-          { label: "Christmas 50% OFF: Business, Commercial & Portfolio Website", value: "Christmas Season 50% OFF Website (Business / Commercial / Portfolio)", icon: "fa-tag" },
+          { label: "New Year 2027 50% OFF: Business, Commercial & Portfolio Website", value: "New Year 2027 50% OFF Website (Business / Commercial / Portfolio)", icon: "fa-tag" },
           { label: "Custom Website or E-Commerce Store", value: "Custom Website / E-Commerce Store", icon: "fa-globe" },
           { label: "Mobile App (Android / iOS)", value: "Mobile App (Flutter / React Native)", icon: "fa-mobile-screen" },
           { label: "Custom Software, ERP or Clinic EMR", value: "Custom Software / ERP / Clinic EMR", icon: "fa-layer-group" }
@@ -1650,7 +1450,7 @@ function initChatbot() {
         appendAssistantMessage({
           html: `Got it! <strong>${escapeAssistantHtml(estimatorState.projectType)}</strong>.<br><br><strong>Step 2 of 3:</strong> What is your approximate budget range?`,
           choices: [
-            { label: "Christmas Season 50% OFF Website Package", value: "Christmas Season 50% OFF Website Package", icon: "fa-bolt" },
+            { label: "New Year 2027 50% OFF Website Package", value: "New Year 2027 50% OFF Website Package", icon: "fa-bolt" },
             { label: "Under LKR 50,000", value: "Under LKR 50,000", icon: "fa-wallet" },
             { label: "LKR 50,000 to 150,000", value: "LKR 50,000 to 150,000", icon: "fa-coins" },
             { label: "LKR 150,000 to 500,000+", value: "LKR 150,000 to 500,000+", icon: "fa-building" },
@@ -1684,7 +1484,7 @@ function initChatbot() {
       estimatorState = null;
 
       const waSummaryText =
-        `Hi Axentra Tech Software Solution,\n\nI used the Axentra Assistant to prepare my project brief:\n` +
+        `Hi AxentraTech Software Solutions,\n\nI used the Axentra Assistant to prepare my project brief:\n` +
         `• Solution: ${summary.projectType}\n` +
         `• Budget: ${summary.budget}\n` +
         `• Target Launch: ${summary.timeline}\n\n` +
@@ -1732,11 +1532,11 @@ function initChatbot() {
     const text = rawText.toLowerCase().trim();
 
     // Conversational greetings
-    if (/^(hi|hello|hey|good morning|good afternoon|good evening|ayubowan|kohomada|greetings|yo)[\s!.,?]*$/i.test(text)) {
+    if (/^(hi|hello|hey|good morning|good afternoon|good evening|happy new year|ayubowan|kohomada|greetings|yo)[\s!.,?]*$/i.test(text)) {
       return {
         type: "greeting",
         payload: {
-          html: "Hello! Welcome to <strong>Axentra Tech Software Solution</strong>. I'm your virtual business assistant.<br><br>I can help you explore our <strong>This Christmas Season 50% OFF</strong> offer on Business, Commercial &amp; Portfolio Websites, custom software services, ready templates, Ayu Health Suite™, or prepare a quick project estimate. What can I help you with today?",
+          html: "Happy New Year 2027! Welcome to <strong>AxentraTech Software Solutions</strong>. I'm your virtual business assistant.<br><br>I can help you explore our <strong>New Year 2027 50% OFF</strong> offer on Business, Commercial &amp; Portfolio Websites, custom software services, ready templates, Ayu Health Suite™, or prepare a quick project estimate. What can I help you with today?",
           followups: [
             { label: "50% OFF Web Offer", topic: "offer", icon: "fa-tag" },
             { label: "Get Project Estimate", topic: "estimate", icon: "fa-calculator" },
@@ -1756,7 +1556,7 @@ function initChatbot() {
           ctas: [
             {
               text: "Chat on WhatsApp",
-              href: buildWaLink("Hi Axentra Tech Software Solution, I was just chatting with your website assistant and would like to speak with your team."),
+              href: buildWaLink("Hi AxentraTech Software Solutions, I was just chatting with your website assistant and would like to speak with your team."),
               variant: "wa",
               external: true
             }
@@ -1783,7 +1583,7 @@ function initChatbot() {
       return {
         type: "help",
         payload: {
-          html: "I'm the <strong>Axentra Tech Software Solution Business Assistant</strong>. You can ask me about our company, pricing, our <strong>This Christmas Season 50% OFF</strong> offer for Business, Commercial &amp; Portfolio Websites, our 10 services, website templates, Ayu Health Suite™, tech stack, team, office hours, or start an instant 3-step project estimate.",
+          html: "I'm the <strong>AxentraTech Software Solutions Business Assistant</strong>. You can ask me about our company, pricing, our <strong>New Year 2027 50% OFF</strong> offer for Business, Commercial &amp; Portfolio Websites, our 10 services, website templates, Ayu Health Suite™, tech stack, team, office hours, or start an instant 3-step project estimate.",
           followups: [
             { label: "50% OFF Web Offer", topic: "offer", icon: "fa-tag" },
             { label: "Start 3-Step Estimate", topic: "estimate", icon: "fa-calculator" },
@@ -1826,7 +1626,7 @@ function initChatbot() {
     }
     const labels = {
       offer: "Tell me about the 50% OFF Website Offer",
-      services: "What services does Axentra Tech Software Solution offer?",
+      services: "What services does AxentraTech Software Solutions offer?",
       hosting: "Tell me about Hosting, Domain, SSL & SEO",
       templates: "Show me your ready website templates",
       pricing: "What are your pricing and budget ranges?",
@@ -1834,7 +1634,7 @@ function initChatbot() {
       timelines: "What are your delivery timelines & process?",
       techstack: "What technologies do you use?",
       industries: "Which industries do you serve?",
-      team: "Who is behind Axentra Tech Software Solution?",
+      team: "Who is behind AxentraTech Software Solutions?",
       security: "Do I get 100% source code ownership & NDA?",
       careers: "Are there any open job vacancies?",
       contact: "Share your contact details & office hours"
@@ -1880,7 +1680,7 @@ function initChatbot() {
           ctas: [
             {
               text: "Ask Our Team on WhatsApp",
-              href: buildWaLink(`Hi Axentra Tech Software Solution, I have a question: ${rawText}`),
+              href: buildWaLink(`Hi AxentraTech Software Solutions, I have a question: ${rawText}`),
               variant: "wa",
               external: true
             },
@@ -1903,7 +1703,7 @@ function initChatbot() {
     const status = getSriLankaOfficeStatus();
     appendAssistantMessage({
       html: `
-        Hi! I'm the <strong>Axentra Tech Software Solution Business Assistant</strong>.<br><br>
+        Hi! I'm the <strong>AxentraTech Software Solutions Business Assistant</strong>.<br><br>
         We're a Sri Lanka-based software company in <strong>Pannipitiya, Colombo</strong> specializing in custom software, mobile apps, and modern websites.
         <div class="assistant-info-card assistant-info-card--offer">
           <div class="assistant-card-head">
@@ -1911,7 +1711,7 @@ function initChatbot() {
             <span class="assistant-card-badge">50% OFF</span>
           </div>
           <ul class="assistant-list">
-            <li><i class="fas fa-rocket"></i><span><strong>This Christmas Season: 50% OFF</strong> Business, Commercial &amp; Portfolio Websites (Free Hosting, Free Domain, UI/UX &amp; Basic SEO)</span></li>
+            <li><i class="fas fa-rocket"></i><span><strong>New Year 2027 Special: 50% OFF</strong> Business, Commercial &amp; Portfolio Websites (Free Hosting, Free Domain, UI/UX &amp; Basic SEO)</span></li>
             <li><i class="fas fa-clock"></i><span>${status.label}</span></li>
           </ul>
         </div>
@@ -2297,7 +2097,7 @@ function initShowcaseSlider() {
     });
   }
 
-  function showSlide(index) {
+  function showSlide(index, deferVideo) {
     if (index < 0) {
       currentIndex = slides.length - 1;
     } else if (index >= slides.length) {
@@ -2351,7 +2151,9 @@ function initShowcaseSlider() {
       }
     });
 
-    syncSlideVideos();
+    if (!deferVideo) {
+      syncSlideVideos();
+    }
     resetTimer();
   }
 
@@ -2529,29 +2331,24 @@ function initShowcaseSlider() {
     }
   });
 
-  showSlide(0);
-
-  // If preloader is active, start slider progression cleanly once the preloader dismisses
-  const preloaderEl = document.getElementById("preloader");
-  if (preloaderEl && !preloaderEl.classList.contains("hidden")) {
-    pauseTimer();
-    const checkPreloader = setInterval(() => {
-      if (preloaderEl.classList.contains("hidden") || preloaderEl.style.display === "none") {
-        clearInterval(checkPreloader);
-        setTimeout(() => {
-          resumeTimer();
-        }, 150);
-      }
-    }, 100);
-  }
+  // Paint first slide immediately, then initiate video decode after first frame so LCP stays instant
+  showSlide(0, true);
+  requestAnimationFrame(() => {
+    syncSlideVideos();
+  });
 }
 
 /* ====================================================================
-   HIGH-TECH KINETIC NODE MATRIX (IT PING-PONG BOUNCING SPHERES & NETWORK)
+   HIGH-TECH KINETIC NODE MATRIX (USED ON LEGAL PAGES ONLY — DESKTOP)
    ==================================================================== */
 function initTechKineticCanvas() {
-  // Skip ping-pong ball network when the executive Christmas background theme is active
-  if (document.body.classList.contains("christmas-corporate")) return;
+  // Skip on seasonal theme, mobile viewports, or reduced-motion preference
+  if (
+    document.body.classList.contains("newyear-corporate") ||
+    document.body.classList.contains("christmas-corporate") ||
+    window.innerWidth < 768 ||
+    (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  ) return;
   const canvas = document.getElementById("tech-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d", { alpha: true });
@@ -2588,7 +2385,7 @@ function initTechKineticCanvas() {
   const mouse = { x: -9999, y: -9999, radius: 135, active: false };
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * dpr);
@@ -2898,7 +2695,7 @@ function initTechKineticCanvas() {
    GOOGLE REVIEWS SECTION (EASY GOOGLE BUSINESS PROFILE CONFIGURATION)
    ==================================================================== */
 const GOOGLE_REVIEWS_CONFIG = {
-  // Live Verified Google Business Profile — Axentra Tech Software Solution (Pannipitiya, Colombo)
+  // Live Verified Google Business Profile — AxentraTech Software Solutions (Pannipitiya, Colombo)
   writeReviewUrl: "https://g.page/r/CeSD8cNM0FNWECE/review",
   mapsProfileUrl: "https://g.page/r/CeSD8cNM0FNWECE",
   averageRating: "5.0",
@@ -2911,7 +2708,7 @@ const GOOGLE_REVIEWS_CONFIG = {
       rating: 5,
       tag: "Healthcare EMR & Clinic Portal",
       date: "Verified Client",
-      text: "Working with Axentra Tech Software Solution on the Ayu Health Suite portal was a smooth experience. They understood our clinic workflows right away and built a reliable system. Automated WhatsApp alerts and digital patient records cut our check-in times by 70%."
+      text: "Working with AxentraTech Software Solutions on the Ayu Health Suite portal was a smooth experience. They understood our clinic workflows right away and built a reliable system. Automated WhatsApp alerts and digital patient records cut our check-in times by 70%."
     },
     {
       author: "DM Keerthi Upul Disanayake",
@@ -2921,7 +2718,7 @@ const GOOGLE_REVIEWS_CONFIG = {
       rating: 5,
       tag: "Online Ordering & Reservations",
       date: "Verified Client",
-      text: "Axentra Tech Software Solution delivered our custom online ordering and reservation platform ahead of schedule. The code quality is top-notch, reservation management is incredibly smooth, and their team provided clear updates throughout."
+      text: "AxentraTech Software Solutions delivered our custom online ordering and reservation platform ahead of schedule. The code quality is top-notch, reservation management is incredibly smooth, and their team provided clear updates throughout."
     }
   ]
 };
@@ -2988,7 +2785,7 @@ function initGoogleReviews() {
       <div class="greview-cta-icon">
         ${googleMiniSvg}
       </div>
-      <h4>Worked With Axentra Tech Software Solution?</h4>
+      <h4>Worked With AxentraTech Software Solutions?</h4>
       <p>Your honest feedback helps Sri Lankan and global businesses discover reliable custom software engineering.</p>
       <div class="greview-cta-stars" aria-hidden="true">
         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -3008,279 +2805,6 @@ function initGoogleReviews() {
   grid.innerHTML = reviewCardsHtml + inviteCardHtml;
 }
 
-/* ====================================================================
-   EXECUTIVE WINTER SNOWFALL & SUBTLE HOLIDAY SHIMMER ENGINE (SPRITE-CACHED)
-   ==================================================================== */
-function initCorporateChristmasSnow() {
-  if (!document.body.classList.contains("christmas-corporate")) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const canvas = document.getElementById("snow-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
-
-  const toggleBtn = document.getElementById("christmasSnowToggle");
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let flakes = [];
-  let rafId = null;
-  let isVisible = !document.hidden;
-  let isPaused = false;
-  let isScrollingMobile = false;
-  let scrollResumeTimer = null;
-  let lastFrameTs = 0;
-  let resizeTimer = null;
-
-  function getTargetFrameMs() {
-    return width < 768 ? 1000 / 20 : 1000 / 32; // Ultra-light 20fps on phones, smooth 32fps on desktop
-  }
-
-  window.addEventListener("scroll", () => {
-    if (width >= 768) return;
-    isScrollingMobile = true;
-    clearTimeout(scrollResumeTimer);
-    scrollResumeTimer = setTimeout(() => {
-      isScrollingMobile = false;
-      lastFrameTs = 0;
-    }, 150);
-  }, { passive: true });
-
-  // Pre-render each ornament/snowflake type ONCE onto tiny offscreen sprites
-  function makeSprite(size, drawFn) {
-    const c = document.createElement("canvas");
-    c.width = size;
-    c.height = size;
-    const sctx = c.getContext("2d");
-    drawFn(sctx, size * 0.5, size * 0.5, size * 0.38);
-    return c;
-  }
-
-  const crystalSprite = makeSprite(36, (s, cx, cy, r) => {
-    s.translate(cx, cy);
-    s.strokeStyle = "rgba(14, 165, 233, 0.72)";
-    s.lineWidth = 1.6;
-    s.lineCap = "round";
-    for (let i = 0; i < 6; i++) {
-      s.rotate(Math.PI / 3);
-      s.beginPath();
-      s.moveTo(0, 0);
-      s.lineTo(0, -r);
-      s.moveTo(0, -r * 0.58);
-      s.lineTo(-r * 0.26, -r * 0.80);
-      s.moveTo(0, -r * 0.58);
-      s.lineTo(r * 0.26, -r * 0.80);
-      s.stroke();
-    }
-    s.beginPath();
-    s.arc(0, 0, r * 0.24, 0, Math.PI * 2);
-    s.fillStyle = "rgba(255, 255, 255, 0.95)";
-    s.fill();
-  });
-
-  const sparkSprite = makeSprite(24, (s, cx, cy, r) => {
-    s.translate(cx, cy);
-    s.beginPath();
-    s.moveTo(0, -r);
-    s.quadraticCurveTo(r * 0.2, -r * 0.2, r, 0);
-    s.quadraticCurveTo(r * 0.2, r * 0.2, 0, r);
-    s.quadraticCurveTo(-r * 0.2, r * 0.2, -r, 0);
-    s.quadraticCurveTo(-r * 0.2, -r * 0.2, 0, -r);
-    s.closePath();
-    s.fillStyle = "rgba(217, 164, 32, 0.88)";
-    s.fill();
-  });
-
-  const baubleSprites = [
-    { r: 185, g: 28, b: 28 },
-    { r: 5, g: 150, b: 105 },
-    { r: 212, g: 160, b: 23 }
-  ].map((col) =>
-    makeSprite(32, (s, cx, cy, r) => {
-      s.translate(cx, cy);
-      s.fillStyle = "rgba(212, 160, 23, 0.95)";
-      s.fillRect(-r * 0.28, -r - r * 0.26, r * 0.56, r * 0.30);
-      const g = s.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
-      g.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-      g.addColorStop(0.45, `rgba(${col.r}, ${col.g}, ${col.b}, 0.68)`);
-      g.addColorStop(1, `rgba(${col.r}, ${col.g}, ${col.b}, 0.38)`);
-      s.beginPath();
-      s.arc(0, 0, r, 0, Math.PI * 2);
-      s.fillStyle = g;
-      s.fill();
-      s.strokeStyle = `rgba(${col.r}, ${col.g}, ${col.b}, 0.58)`;
-      s.lineWidth = 1.1;
-      s.stroke();
-    })
-  );
-
-  const orbSprite = makeSprite(20, (s, cx, cy, r) => {
-    const g = s.createRadialGradient(cx, cy, 0, cx, cy, r * 1.25);
-    g.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-    g.addColorStop(0.55, "rgba(186, 230, 253, 0.65)");
-    g.addColorStop(1, "rgba(186, 230, 253, 0)");
-    s.beginPath();
-    s.arc(cx, cy, r * 1.25, 0, Math.PI * 2);
-    s.fillStyle = g;
-    s.fill();
-  });
-
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    dpr = width < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function getFlakeCount() {
-    if (width < 768) return 11;
-    if (width < 1024) return 26;
-    return 40;
-  }
-
-  function createFlake(initialSpread) {
-    const roll = Math.random();
-    const kind =
-      roll < 0.34
-        ? "crystal"
-        : roll < 0.52
-        ? "spark"
-        : roll < 0.64
-        ? "bauble"
-        : "orb";
-    const size =
-      kind === "crystal"
-        ? Math.random() * 10 + 13
-        : kind === "bauble"
-        ? Math.random() * 6 + 12
-        : kind === "spark"
-        ? Math.random() * 5 + 8
-        : Math.random() * 6 + 6;
-
-    const sprite =
-      kind === "crystal"
-        ? crystalSprite
-        : kind === "spark"
-        ? sparkSprite
-        : kind === "bauble"
-        ? baubleSprites[Math.floor(Math.random() * baubleSprites.length)]
-        : orbSprite;
-
-    return {
-      kind,
-      sprite,
-      x: Math.random() * width,
-      y: initialSpread ? Math.random() * height : -size - Math.random() * 40,
-      size,
-      vy: (Math.random() * 0.52 + (kind === "bauble" ? 0.32 : kind === "crystal" ? 0.36 : 0.44)) * 60,
-      swayAmp: (Math.random() * 0.55 + 0.22) * 60,
-      swaySpeed: (Math.random() * 0.014 + 0.007) * 60,
-      phase: Math.random() * Math.PI * 2,
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.011 * 60,
-      alpha: kind === "crystal" ? Math.random() * 0.30 + 0.45 : Math.random() * 0.28 + 0.42
-    };
-  }
-
-  function spawnFlakes() {
-    const count = getFlakeCount();
-    flakes = [];
-    for (let i = 0; i < count; i++) {
-      flakes.push(createFlake(true));
-    }
-  }
-
-  function loop(ts) {
-    if (!isVisible || isPaused) return;
-    rafId = requestAnimationFrame(loop);
-
-    if (isScrollingMobile) return;
-    if (lastFrameTs && ts - lastFrameTs < getTargetFrameMs()) return;
-    const dt = lastFrameTs ? Math.min(0.08, (ts - lastFrameTs) / 1000) : 0.032;
-    lastFrameTs = ts;
-
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < flakes.length; i++) {
-      const f = flakes[i];
-      f.phase += f.swaySpeed * dt;
-      f.rot += f.rotSpeed * dt;
-      f.x += Math.sin(f.phase) * f.swayAmp * dt;
-      f.y += f.vy * dt;
-
-      if (f.y > height + f.size) {
-        flakes[i] = createFlake(false);
-        continue;
-      }
-      if (f.x < -f.size) f.x = width + f.size;
-      if (f.x > width + f.size) f.x = -f.size;
-
-      const half = f.size * 0.5;
-      ctx.globalAlpha = f.alpha;
-      if (f.kind === "crystal" || f.kind === "spark") {
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.rot);
-        ctx.drawImage(f.sprite, -half, -half, f.size, f.size);
-        ctx.restore();
-      } else {
-        ctx.drawImage(f.sprite, f.x - half, f.y - half, f.size, f.size);
-      }
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      isPaused = !isPaused;
-      canvas.classList.toggle("is-paused", isPaused);
-      toggleBtn.classList.toggle("is-paused", isPaused);
-      toggleBtn.setAttribute("aria-label", isPaused ? "Enable winter snowfall" : "Pause winter snowfall");
-      toggleBtn.setAttribute("title", isPaused ? "Enable winter snowfall" : "Pause winter snowfall");
-      if (isPaused) {
-        if (rafId) cancelAnimationFrame(rafId);
-        ctx.clearRect(0, 0, width, height);
-      } else if (isVisible) {
-        lastFrameTs = 0;
-        rafId = requestAnimationFrame(loop);
-      }
-    });
-  }
-
-  let prevWidth = window.innerWidth;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      const wChanged = Math.abs(window.innerWidth - prevWidth) > 10;
-      prevWidth = window.innerWidth;
-      resize();
-      if (wChanged) spawnFlakes();
-    }, 160);
-  }, { passive: true });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      isVisible = false;
-      if (rafId) cancelAnimationFrame(rafId);
-    } else {
-      isVisible = true;
-      lastFrameTs = 0;
-      if (!isPaused) {
-        cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-  });
-
-  resize();
-  spawnFlakes();
-  rafId = requestAnimationFrame(loop);
-}
-
 function initMarqueePerf() {
   const strip = document.querySelector(".marquee-strip");
   if (!strip || !("IntersectionObserver" in window)) return;
@@ -3295,33 +2819,43 @@ function initMarqueePerf() {
   obs.observe(strip);
 }
 
+function scheduleIdleInit(fn) {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(fn, { timeout: 220 });
+  } else {
+    setTimeout(fn, 60);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  (initPreloader(),
-    initTechKineticCanvas(),
-    initCorporateChristmasSnow(),
-    initMarqueePerf(),
-    initNavbar(),
-    initHamburger(),
-    initParticles(),
-    initAOS(),
-    initCounters(),
-    initTestimonialsSlider(),
-    initGoogleReviews(),
-    initPortfolioFilter(),
-    initContactForm(),
-    initNewsletterForm(),
-    initBackToTop(),
-    initMobileStickyBar(),
-    initFooterYear(),
-    initSmoothScroll(),
-    initActiveNavOnScroll(),
-    initTemplateLightbox(),
-    initCaseStudyModal(),
-    initQuickQuoteModal(),
-    initChatbot(),
-    initSocialSideDock(),
-    initCookieConsent(),
-    initShowcaseSlider());
+  // Critical above-the-fold interactive shell
+  initPreloader();
+  initNavbar();
+  initHamburger();
+  initShowcaseSlider();
+  initAOS();
+  initFooterYear();
+
+  // Defer below-the-fold & modal hydration until browser is idle (lowers TBT & improves INP)
+  scheduleIdleInit(() => {
+    initTechKineticCanvas();
+    initMarqueePerf();
+    initCounters();
+    initGoogleReviews();
+    initPortfolioFilter();
+    initContactForm();
+    initNewsletterForm();
+    initBackToTop();
+    initMobileStickyBar();
+    initSmoothScroll();
+    initActiveNavOnScroll();
+    initTemplateLightbox();
+    initCaseStudyModal();
+    initQuickQuoteModal();
+    initChatbot();
+    initSocialSideDock();
+    initCookieConsent();
+  });
 });
 
 

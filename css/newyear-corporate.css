@@ -1,0 +1,329 @@
+/* ==========================================================================
+   AXENTRATECH SOFTWARE SOLUTIONS — EXECUTIVE NEW YEAR 2027 CELEBRATION THEME
+   Champagne Gold, Midnight Sapphire & Emerald Starbursts, Fireworks & Confetti
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DISABLE PING-PONG NODE MATRIX & LAYER NEW YEAR CELEBRATION CANVAS
+   -------------------------------------------------------------------------- */
+body.corporate-light.newyear-corporate .tech-canvas,
+body.corporate-light.newyear-corporate #tech-canvas {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.newyear-canvas {
+  display: none;
+}
+
+body.corporate-light.newyear-corporate .newyear-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 940;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: strict;
+}
+
+/* Keep navbar, modals, chat assistant, and floating social dock above all */
+body.corporate-light.newyear-corporate #navbar {
+  z-index: 1000 !important;
+}
+
+body.corporate-light.newyear-corporate .social-side-dock {
+  z-index: 990 !important;
+}
+
+body.corporate-light.newyear-corporate .back-to-top,
+body.corporate-light.newyear-corporate .cookie-consent-card,
+body.corporate-light.newyear-corporate .mobile-sticky-cta-bar {
+  z-index: 998 !important;
+}
+
+body.corporate-light.newyear-corporate .chatbot-container {
+  z-index: 1060 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. CELEBRATORY NEW YEAR 2027 NAVBAR HAIRLINE (SAPPHIRE • CHAMPAGNE GOLD • EMERALD)
+   -------------------------------------------------------------------------- */
+body.corporate-light.newyear-corporate #navbar {
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+body.corporate-light.newyear-corporate #navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    #1e3a8a 0%,
+    #0284c7 24%,
+    #eab308 50%,
+    #facc15 62%,
+    #059669 84%,
+    #1e3a8a 100%
+  );
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO "HAPPY NEW YEAR 2027" EXECUTIVE CELEBRATION BADGE
+   -------------------------------------------------------------------------- */
+.ny-hero-greeting-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 18px;
+  margin-bottom: 18px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.68) 100%);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  box-shadow: 0 6px 22px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(254, 240, 138, 0.35);
+  color: #fef08a;
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ny-hero-greeting-pill i {
+  color: #facc15;
+  font-size: 0.82rem;
+}
+
+.ny-hero-greeting-pill .ny-year-accent {
+  color: #ffffff;
+  background: linear-gradient(135deg, #f59e0b 0%, #eab308 100%);
+  padding: 1px 8px;
+  border-radius: 100px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0f172a;
+}
+
+@media (max-width: 768px) {
+  .ny-hero-greeting-pill {
+    padding: 5px 13px;
+    margin-bottom: 12px;
+    font-size: 0.68rem;
+    gap: 6px;
+  }
+
+  .ny-hero-greeting-pill .ny-year-accent {
+    font-size: 0.66rem;
+    padding: 1px 7px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. EXECUTIVE NEW YEAR 2027 VECTOR BACKGROUND ACCENTS (DESKTOP)
+   (Minimalist Champagne Starbursts, Firework Arcs & Golden Confetti Motifs)
+   -------------------------------------------------------------------------- */
+
+/* ABOUT: Elegant Top-Right Champagne Firework Burst + Bottom-Left Gold Sparkles */
+body.corporate-light.newyear-corporate .about-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='240' viewBox='0 0 300 240' fill='none'%3E%3Cg stroke='%23d4a017' stroke-linecap='round'%3E%3Cline x1='224' y1='64' x2='224' y2='22' stroke-opacity='0.34' stroke-width='1.6'/%3E%3Cline x1='224' y1='64' x2='224' y2='106' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Cline x1='224' y1='64' x2='182' y2='64' stroke-opacity='0.30' stroke-width='1.5'/%3E%3Cline x1='224' y1='64' x2='266' y2='64' stroke-opacity='0.30' stroke-width='1.5'/%3E%3Cline x1='224' y1='64' x2='194' y2='34' stroke-opacity='0.26' stroke-width='1.4'/%3E%3Cline x1='224' y1='64' x2='254' y2='94' stroke-opacity='0.24' stroke-width='1.4'/%3E%3Cline x1='224' y1='64' x2='254' y2='34' stroke-opacity='0.26' stroke-width='1.4'/%3E%3Cline x1='224' y1='64' x2='194' y2='94' stroke-opacity='0.24' stroke-width='1.4'/%3E%3C/g%3E%3Ccircle cx='224' cy='64' r='5' fill='%23eab308' fill-opacity='0.45'/%3E%3Ccircle cx='224' cy='18' r='2.4' fill='%23eab308' fill-opacity='0.52'/%3E%3Ccircle cx='270' cy='64' r='2.4' fill='%230284c7' fill-opacity='0.40'/%3E%3Ccircle cx='178' cy='64' r='2.4' fill='%23059669' fill-opacity='0.40'/%3E%3Cpath d='M148 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z' fill='%23d4a017' fill-opacity='0.34'/%3E%3Cpath d='M262 132l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5 2.5-6.5z' fill='%230284c7' fill-opacity='0.26'/%3E%3C/svg%3E") right top / 300px 240px no-repeat,
+    radial-gradient(circle at 8% 16%, rgba(234, 179, 8, 0.08) 0%, transparent 36%),
+    radial-gradient(circle at 92% 84%, rgba(2, 132, 199, 0.07) 0%, transparent 38%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+
+/* SERVICES: Crisp Sapphire & Champagne Celebration Glow */
+body.corporate-light.newyear-corporate .services-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180' fill='none'%3E%3Cpath d='M68 38l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z' fill='%23eab308' fill-opacity='0.30'/%3E%3Cpath d='M124 84l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5 2.5-6.5z' fill='%230284c7' fill-opacity='0.24'/%3E%3Ccircle cx='40' cy='102' r='3.5' fill='%23059669' fill-opacity='0.26'/%3E%3Ccircle cx='106' cy='46' r='2.5' fill='%23eab308' fill-opacity='0.34'/%3E%3C/svg%3E") left top / 260px 180px no-repeat,
+    radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.10) 0%, transparent 40%),
+    radial-gradient(circle at 86% 20%, rgba(234, 179, 8, 0.09) 0%, transparent 38%),
+    linear-gradient(180deg, #eff6ff 0%, #f6faff 100%) !important;
+}
+
+/* PROCESS: Clean Architectural White with Subtle Gold Spark Accent */
+body.corporate-light.newyear-corporate .process-section {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(234, 179, 8, 0.08) 0%, transparent 36%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+
+/* TECHNOLOGIES */
+body.corporate-light.newyear-corporate .tech-section {
+  background:
+    radial-gradient(circle at 85% 25%, rgba(2, 132, 199, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 15% 80%, rgba(234, 179, 8, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #eef3fc 0%, #f4f7fd 100%) !important;
+}
+
+/* TEMPLATES: Emerald & Gold New Year Fresh Launch Tint */
+body.corporate-light.newyear-corporate .templates-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200' fill='none'%3E%3Cg stroke='%23d4a017' stroke-linecap='round' stroke-opacity='0.26'%3E%3Cline x1='74' y1='64' x2='74' y2='28' stroke-width='1.5'/%3E%3Cline x1='74' y1='64' x2='74' y2='100' stroke-width='1.4'/%3E%3Cline x1='74' y1='64' x2='38' y2='64' stroke-width='1.4'/%3E%3Cline x1='74' y1='64' x2='110' y2='64' stroke-width='1.4'/%3E%3Cline x1='74' y1='64' x2='48' y2='38' stroke-width='1.3'/%3E%3Cline x1='74' y1='64' x2='100' y2='90' stroke-width='1.3'/%3E%3Cline x1='74' y1='64' x2='100' y2='38' stroke-width='1.3'/%3E%3Cline x1='74' y1='64' x2='48' y2='90' stroke-width='1.3'/%3E%3C/g%3E%3Ccircle cx='74' cy='64' r='4' fill='%23eab308' fill-opacity='0.40'/%3E%3C/svg%3E") left top / 260px 200px no-repeat,
+    radial-gradient(circle at 90% 15%, rgba(234, 179, 8, 0.08) 0%, transparent 36%),
+    linear-gradient(180deg, #effaf5 0%, #f7fdf9 100%) !important;
+}
+
+/* PORTFOLIO */
+body.corporate-light.newyear-corporate .portfolio-section {
+  background:
+    radial-gradient(circle at 92% 80%, rgba(234, 179, 8, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+
+/* GOOGLE REVIEWS */
+body.corporate-light.newyear-corporate .greviews-section {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(251, 188, 5, 0.10) 0%, transparent 38%),
+    radial-gradient(circle at 12% 84%, rgba(56, 189, 248, 0.10) 0%, transparent 38%),
+    linear-gradient(180deg, #f0f7ff 0%, #f7fbff 100%) !important;
+}
+
+/* WHY CHOOSE US, TEAM & CONTACT */
+body.corporate-light.newyear-corporate .why-section {
+  background: linear-gradient(180deg, #f1fbf7 0%, #f7fcfa 100%) !important;
+}
+
+body.corporate-light.newyear-corporate .team-section {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(234, 179, 8, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, #eef3fb 0%, #f5f8fd 100%) !important;
+}
+
+body.corporate-light.newyear-corporate .contact-section {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200' fill='none'%3E%3Cpath d='M202 44l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z' fill='%23eab308' fill-opacity='0.34'/%3E%3Cpath d='M154 88l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5 2.5-6.5z' fill='%23059669' fill-opacity='0.28'/%3E%3C/svg%3E") right top / 260px 200px no-repeat,
+    radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.09) 0%, transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(234, 179, 8, 0.09) 0%, transparent 36%),
+    linear-gradient(135deg, #eef6ff 0%, #effaf5 100%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. MIDNIGHT SAPPHIRE & CHAMPAGNE GOLD CTA BANNER & FOOTER
+   -------------------------------------------------------------------------- */
+body.corporate-light.newyear-corporate .cta-banner {
+  background:
+    radial-gradient(circle at 18% 25%, rgba(250, 204, 21, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 82% 75%, rgba(56, 189, 248, 0.18) 0%, transparent 44%),
+    linear-gradient(135deg, #0b1530 0%, #102a56 52%, #0b172a 100%) !important;
+  border-top: 2px solid rgba(250, 204, 21, 0.42);
+  border-bottom: 2px solid rgba(250, 204, 21, 0.42);
+}
+
+body.corporate-light.newyear-corporate .footer {
+  border-top: 3px solid transparent !important;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(250, 204, 21, 0.09) 0%, transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.09) 0%, transparent 35%),
+    linear-gradient(180deg, #0c1630 0%, #080f20 100%) !important;
+  position: relative;
+}
+
+body.corporate-light.newyear-corporate .footer::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0284c7 0%, #eab308 38%, #fde047 55%, #059669 100%);
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   6. NEW YEAR 2027 CHAMPAGNE GOLD & SAPPHIRE ACCENTS ON PROMO MODAL & MARQUEE
+   -------------------------------------------------------------------------- */
+body.corporate-light.newyear-corporate .corp-promo-modal {
+  border-top: 4px solid #eab308 !important;
+  box-shadow:
+    0 28px 70px rgba(11, 23, 42, 0.34),
+    0 0 0 1px rgba(234, 179, 8, 0.28) !important;
+}
+
+body.corporate-light.newyear-corporate .corp-promo-discount-badge {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%) !important;
+  color: #fef08a !important;
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.45) !important;
+}
+
+body.corporate-light.newyear-corporate .corp-promo-discount-badge i {
+  color: #facc15 !important;
+}
+
+body.corporate-light.newyear-corporate .corp-promo-deal-highlight {
+  background: linear-gradient(135deg, #fefce8 0%, #f0f9ff 55%, #ecfdf5 100%) !important;
+  border-color: rgba(234, 179, 8, 0.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+body.corporate-light.newyear-corporate .corp-deal-divider {
+  background: rgba(180, 130, 15, 0.30) !important;
+}
+
+body.corporate-light.newyear-corporate .corp-deal-limited {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%) !important;
+  color: #fef08a !important;
+}
+
+body.corporate-light.newyear-corporate .corp-deal-percent {
+  background: linear-gradient(135deg, #b45309 0%, #059669 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Celebratory Champagne & Ice Marquee Strip */
+body.corporate-light.newyear-corporate .marquee-strip {
+  background: linear-gradient(90deg, #fefce8 0%, #f8fafc 50%, #eff6ff 100%) !important;
+  border-top: 1px solid #fde68a !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. MOBILE PERFORMANCE STREAMLINING (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  body.corporate-light.newyear-corporate .about-section,
+  body.corporate-light.newyear-corporate .process-section,
+  body.corporate-light.newyear-corporate .portfolio-section {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  }
+  body.corporate-light.newyear-corporate .services-section,
+  body.corporate-light.newyear-corporate .greviews-section {
+    background: linear-gradient(180deg, #eff6ff 0%, #f6faff 100%) !important;
+  }
+  body.corporate-light.newyear-corporate .tech-section,
+  body.corporate-light.newyear-corporate .team-section {
+    background: linear-gradient(180deg, #eef3fb 0%, #f5f8fd 100%) !important;
+  }
+  body.corporate-light.newyear-corporate .templates-section {
+    background: linear-gradient(180deg, #effaf5 0%, #f7fdf9 100%) !important;
+  }
+  body.corporate-light.newyear-corporate .contact-section {
+    background: linear-gradient(135deg, #eef6ff 0%, #effaf5 100%) !important;
+  }
+  body.corporate-light.newyear-corporate .cta-banner {
+    background: linear-gradient(135deg, #0b1530 0%, #102a56 55%, #0b172a 100%) !important;
+  }
+  body.corporate-light.newyear-corporate .footer {
+    background-image: linear-gradient(180deg, #0c1630 0%, #080f20 100%) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.corporate-light.newyear-corporate .newyear-canvas {
+    display: none !important;
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * Axentra Tech — Clean Corporate Promotional Offer Modal Controller
+ * AxentraTech Software Solutions — Promotional Offer Modal Controller
  */
 (function() {
   'use strict';
@@ -9,6 +9,7 @@
     try {
       localStorage.removeItem('axentra_halloween_active');
       localStorage.removeItem('axentra_christmas_active');
+      sessionStorage.removeItem('axentra_promo_50off_seen');
     } catch (e) {}
 
     const promoModal = document.getElementById('corpPromoModal');
@@ -20,8 +21,9 @@
 
     function openPromo() {
       promoModal.style.display = 'flex';
-      promoModal.offsetHeight;
-      promoModal.classList.add('active');
+      requestAnimationFrame(() => {
+        promoModal.classList.add('active');
+      });
     }
 
     function closePromo() {
@@ -30,7 +32,7 @@
         promoModal.style.display = 'none';
       }, 300);
       try {
-        sessionStorage.setItem('axentra_promo_50off_seen', 'true');
+        sessionStorage.setItem('axentra_promo_ny2027_seen', 'true');
       } catch (e) {}
     }
 
@@ -76,7 +78,7 @@
     // Show once per session after initial hero impression
     let alreadySeen = false;
     try {
-      alreadySeen = sessionStorage.getItem('axentra_promo_50off_seen') === 'true';
+      alreadySeen = sessionStorage.getItem('axentra_promo_ny2027_seen') === 'true';
     } catch (e) {}
 
     if (!alreadySeen) {
@@ -86,9 +88,17 @@
     }
   }
 
+  function scheduleSetup() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(setupPromoModal, { timeout: 300 });
+    } else {
+      setTimeout(setupPromoModal, 100);
+    }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupPromoModal);
+    document.addEventListener('DOMContentLoaded', scheduleSetup);
   } else {
-    setupPromoModal();
+    scheduleSetup();
   }
 })();

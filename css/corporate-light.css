@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXENTRA TECH — ENTERPRISE CORPORATE WHITE / LIGHT DESIGN SYSTEM
+   AXENTRATECH SOFTWARE SOLUTIONS — ENTERPRISE CORPORATE WHITE / LIGHT DESIGN SYSTEM
    Clean Architectural White Surfaces, High-Contrast Slate Typography & Emerald Brand Accents
    ========================================================================== */
 
@@ -62,10 +62,13 @@ body.corporate-light {
   color: #0f172a !important;
 }
 
-/* Strip Heavy Dark Background Image & Replace With Subtle Clean Architectural Grid */
+/* Strip Heavy Dark Background Image & Free Full-Viewport Fixed Compositor Layer */
 body.corporate-light::before {
+  content: none !important;
+  display: none !important;
   background-image: none !important;
-  background: #ffffff !important;
+  will-change: auto !important;
+  transform: none !important;
 }
 
 body.corporate-light::after {
@@ -76,6 +79,7 @@ body.corporate-light::after {
   mask-image: none !important;
   -webkit-mask-image: none !important;
   opacity: 0.75 !important;
+  transform: none !important;
 }
 
 body.corporate-light .tech-canvas {
@@ -318,6 +322,12 @@ body.corporate-light .logo-circle {
 body.corporate-light .logo-circle::before {
   background: conic-gradient(from 0deg, #059669, #0284c7, transparent 60%) !important;
   border-radius: 13px !important;
+  animation: none !important;
+}
+
+body.corporate-light .nav-logo:hover .logo-circle::before,
+body.corporate-light .footer-logo:hover .logo-circle::before {
+  animation: spinRing 2s linear infinite !important;
 }
 
 body.corporate-light .logo-circle::after,
@@ -338,6 +348,7 @@ body.corporate-light .logo-text {
   color: #0f172a !important;
   letter-spacing: -0.02em;
   line-height: 1.08;
+  white-space: nowrap;
 }
 
 body.corporate-light .logo-subtext {
@@ -4406,6 +4417,23 @@ body.corporate-light .quote-modal-form select {
 /* --------------------------------------------------------------------------
    22. RUNTIME & RENDERING PERFORMANCE OPTIMIZATIONS
    -------------------------------------------------------------------------- */
+/* Eliminate wasted backdrop-filter GPU readbacks on opaque solid-white cards (all viewports) */
+body.corporate-light .service-card,
+body.corporate-light .why-card,
+body.corporate-light .industry-card,
+body.corporate-light .template-card,
+body.corporate-light .portfolio-card,
+body.corporate-light .team-card,
+body.corporate-light .process-step,
+body.corporate-light .tech-item,
+body.corporate-light .greview-card,
+body.corporate-light .about-profile-card,
+body.corporate-light .contact-shell {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout style;
+}
+
 /* Skip offscreen layout & paint work for below-the-fold sections until scrolled near */
 body.corporate-light .services-section,
 body.corporate-light .process-section,
@@ -4445,6 +4473,12 @@ body.corporate-light .hero-progress-bar {
 
 /* Aggressive Mobile GPU & Scroll-FPS Acceleration (<= 768px) */
 @media (max-width: 768px) {
+  /* 0. Remove fixed background grid overlay layer on mobile */
+  body.corporate-light::after {
+    content: none !important;
+    display: none !important;
+  }
+
   /* 1. Eliminate expensive per-scroll-frame framebuffer blur readbacks */
   body.corporate-light #navbar,
   body.corporate-light #navbar.scrolled,
